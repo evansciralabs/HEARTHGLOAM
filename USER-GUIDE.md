@@ -6,9 +6,44 @@ One page runs the table: the monster on screen, its sound, the weather of the pl
 
 ## THE TOP OF THE SCREEN
 
-Top row: PLAY, TONE, FX, OUT, then the compass (WORLD: scenes, lair, clock, table, party, map, link) and the book. Power is top left; the eye (VIEW and SYSTEM) and the globe (NET KILL) top right.
+Top row: PLAY, TONE, FX, OUT, then the compass (WORLD: the stage and its deck, see below) and the book. Power is top left; the eye (VIEW and SYSTEM) and the globe (NET KILL) top right.
 
-Under it: HOLD, FREEZE, PULSE, WORLD, PANIC. WORLD is the weather: tap it to bring the weather in or out; hold it for the eight beds and their LEVEL, DISTANCE and INTENSITY. Below, "the compass" means the compass tab.
+Under it: HOLD, FREEZE, PULSE, WORLD, PANIC. WORLD is the weather: tap it to bring the weather in or out; hold it for the eight beds and their LEVEL, DISTANCE and INTENSITY (on the compass tab, holding it opens AIR in the deck). Below, "the compass" means the compass tab.
+
+The compass tab is the stage. The scene shows whole at the top, with the monster on it, however you hold the device; the pads stay under it, and the deck below holds the controls: SCENE, MONSTER, PARTY, AIR (weather and the doom clock) and TABLE (TALK, POLISH, LINK). On a phone held sideways the deck sits beside the stage. In VIEW the stage fills the screen.
+
+Scene pictures: the compass, SCENE, ADD SCENES. Pick several at once; they are kept on this device, in this campaign, and sorted by the numbers in their names, so 1-1, 1-2, 1-10, then 2-1 (CH marks each chapter). The arrows on the stage, or PREV and NEXT, step through them; SHUFFLE picks one at random; NONE goes back to the monster's own backdrop; REMOVE (tap twice) deletes the one showing. SAVE FILE in the campaign list carries them.
+
+Monsters: the compass, MONSTER. Tap a monster to put it on the stage (the music and weather stay as they are; flick in PLAY to bring its own sound). Hold one to mark it: BOSS or OUT. RANDOM, and ENCOUNTER (hold PARTY), only draw from the rest, so bosses and special monsters come only when you call them.
+
+Fights: the compass, FIGHT. Your party is a slim row of small chips along the bottom of the stage (portrait icon with the hit-point bar beside it, a red number for conditions), and heroes with stance art also stand in the scene as small figures at the monster's feet (the numbers come from their sheets, so they always agree). START FIGHT, pick an AMOUNT (1 to 20, or roll a die), then HIT the monster or HURT a hero; HEAL goes the other way. NEXT ROUND counts the rounds. Tap a hero's name to set their conditions. ROAR plays the monster's cry. The monster's own hit points are set with MAX (they refill when you call another monster). With the power off it is silent. It is all by hand; nothing plays on its own.
+
+Art for the fight: PARTY holds each hero's portrait. In FIGHT, tap a hero's name, then ADD STANCES: up to 6 battle-stance pictures per hero (a transparent PNG looks best). On the stage, a hero with stances stands at the monster's feet as a small figure using one of them picked at random; every hero also has a small chip with their portrait (or a coloured initial) and an HP bar beside it, so no art is needed for the fight to work. The monster stands in the middle about half the time and a little to either side otherwise, and the heroes' order changes, every time you call a monster or start a fight. NEW POSES shuffles by hand; LAYOUT: STEADY keeps the monster centred and the party in order.
+
+Speakers and PA systems: the output never goes above -1 dBFS, there is no sound below about 20 Hz, and a safety cut stops anything that runs away. The level of the room is still yours: on a speaker or PA system start its volume low, play a pad or two, then bring it up. PANIC (Space) silences everything and stays silent until the sound has died away or you play again.
+
+Art by file name: name your pictures and HEARTHGLOAM sorts them for you, loose or in a .zip, through the compass, SCENE, ADD SCENES (or CAMPAIGNS, LOAD FILE for a zip). An underscore or a period separates the parts; a dash inside a part is a space.
+
+1-10_ruined-chapel.jpg is chapter 1, scene 10, called RUINED CHAPEL. 12.jpg is new art for monster 12 (1 to 25; it keeps its name and picks a voice from the art). A_ARIN_portrait.png is hero A's portrait, A_ARIN_1.png and A_ARIN_2.png are stances; the capital letters set the party order (A to Z, then AA, AB...). Up to 12 heroes. Other names in a zip are skipped and counted. 3_frost-wyrm.jpg is custom monster 3, FROST WYRM: a monster of its own beside the 25.
+
+Custom monsters: the compass, MONSTER, ADD MONSTERS (or name files 3_frost-wyrm.jpg in any pack). Its picture picks its voice: reds and oranges sound like FIRE, greens WILD, blues SEA, bright pale blues and bright pale pictures FROST, greys and muted colours STONE, dark washed-out pictures UNDEAD, bright yellows and purples ARCANE. The whole picture counts, background too. Each custom gets its own version of that family's voice, so two red monsters never sound quite the same, and the same picture always sounds the same. Hold ART: PORTRAIT with it on the stage to try another voice in the family. It joins RANDOM, can be marked BOSS or OUT, fights like any monster, and travels in SAVE FILE and SAVE ZIP. REMOVE (shown while a custom is on the stage, tap twice) deletes it.
+
+Campaign files with pictures: CAMPAIGNS, SAVE ZIP saves the open campaign as a small .srcd plus its pictures as files in one .zip; LOAD FILE takes it back as a new campaign. SAVE FILE still saves everything in one file, pictures inside. Files over 300 MB (120 MB on a phone) are refused; over 50 MB you are told it may take a moment.
+
+Running an event (LINK 2): load the same campaign on every device that shows the story: on the DM's device CAMPAIGNS, SAVE ZIP; on the projector device CAMPAIGNS, LOAD FILE, then open that campaign. Pictures never travel in a LINK code, so this is done once, before the night.
+
+Projector wired to the computer running HEARTHGLOAM: WORLD, TABLE, LINK, STAGE WINDOW. Drag the new window to the projector screen and double-click it for full screen. It follows the WORLD stage (scene, monster, party, fight), makes no sound and changes nothing.
+
+Projector on its own device (a phone, tablet or laptop with a camera): WATCH there, SEND on the DM's device, as before. The code now carries custom monsters, the scene, the fight and the party's HP. If something is missing on that device it says so.
+
+Everyone up to date: WORLD, TABLE, LINK, SEND PARTY shows an animated code (hold it to include small portraits); every phone that WATCHes (back camera, held steady) gets the party's shared sheets. DM ONLY sections and secrets never leave the DM's device; each player's own private notes stay theirs. With the stage window open, the code shows on the projector for the whole room.
+
+A player's hero on the fly: the player opens their sheet, SEND BY LINK, and holds the phone up to the DM's camera (WATCH). The hero arrives with its shared sheet, portrait and up to two stances.
+
+Saving recordings and ringtones: record with REC or ONESHOT (OUT tab, BOUNCE). Your takes are listed in OUT, TAKES (on a phone, page to it with the arrows at the top of the left column): this visit's takes, EARLIER ones the device still keeps (the newest 6), and the ones OSSUARY processed. Tap one: SAVE WAV saves it exactly as recorded; RINGTONE saves a copy a phone accepts as a ringtone (16-bit WAV, up to 30 seconds, loud but never over -1 dBFS, surround folded to stereo), named ..._RINGTONE.wav. On Android, put it in the Ringtones folder or pick it in Settings, Sound, Phone ringtone.
+
+Storage: SYSTEM (the eye), STORAGE shows what this campaign's pictures take and what the browser allows. Past about 85 MB of pictures in one campaign you will see STORAGE LIMITS MET: new pictures may not save, so remove some or start a new campaign.
+
 
 ## THE SHAPE OF A NIGHT
 
@@ -24,7 +59,7 @@ Double-tap the eye (top right) for SYSTEM. LOOK picks the colour of the whole ta
 
 ### 2. YOUR PICTURES
 
-Monster art: the compass, TABLE: ART: PORTRAIT and ART: LANDSCAPE put your own picture in place of the monster on screen (the wide one is for landscape screens). ART: RESET brings back the monster's numbered file (see below) or, if there is none, its drawn card. You can also put files beside hearthgloam.html: 1.jpg to 25.jpg for the monsters and 1-1.jpg to 1-25.jpg for the scenes (1-N goes with monster N). Pictures added from inside the app win over files.
+Monster art: the compass, MONSTER: ART: PORTRAIT and ART: LANDSCAPE put your own picture in place of the monster on screen (the wide one is for landscape screens). ART: RESET brings back the monster's numbered file (see below) or, if there is none, its drawn card. You can also put files beside hearthgloam.html: 1.jpg to 25.jpg for the monsters and 1-1.jpg to 1-25.jpg for the scenes (1-N goes with monster N). Pictures added from inside the app win over files.
 
 The party: the compass, PARTY: tap PARTY: 0, then ADD PICTURES and choose your players' character pictures (several at once is fine). The file name becomes the name ("Thorin_Ironfist.png" becomes THORIN IRONFIST); rename, move or remove them there. In VIEW they stand along the bottom; the one whose turn it is in the book's TURNS lifts and glows. Use the same names in both.
 
@@ -32,11 +67,19 @@ Encounters: hold PARTY (shift-click on a computer). The scene on screen stays, a
 
 Journeys: every encounter and every stored scene recalled is written in each character's journey (the last 40) and in the book's table log. Open PARTY to read them under each name; NEW JOURNEY (tap twice) clears them for a new campaign.
 
-Maps: the compass, MAP: LOAD a map picture (up to 8). Everything starts hidden.
+Character sheets: in PARTY, tap a character's picture. The sheet has hit points with −5, −1, +1 and +5 at the top (temporary hit points are used up first), the conditions, and folding sections: WHO THEY ARE, ABILITIES, COMBAT, SKILLS, ATTACKS, SPELLS AND POWERS, RESOURCES (ki, rage, luck, charges), GEAR AND COIN, FEATURES AND TRAINING, PERSONALITY, STORY, and DM NOTES AND SECRETS. With RULES: D20 STYLE the sheet works out the modifiers, saves, skills, initiative, passive perception and spell DC as you type (tap SAVE to mark a trained save; tap a skill to cycle untrained, trained, expert). RULES: FREEFORM suits any other system: the same sections as plain boxes. The rules setting belongs to the campaign.
+
+Each section is SHARED or DM ONLY (DM NOTES AND SECRETS starts DM ONLY). HAND TO PLAYER hides the DM-only sections so a player can fill in their own sheet on your device, and locks the sheet: Escape and taps outside do nothing and DONE is hidden, so they cannot wander into the rest of the app. BACK TO DM takes two taps. PRINT PLAYER COPY leaves the DM-only sections out; PRINT DM COPY has everything. Printing opens your device's print window: choose Save as PDF for a file.
+
+SHEETS (beside the campaign button in PARTY) shows the whole party at a glance: hit points with − and +, armour class, initiative, passive perception and conditions. From there, PRINT PARTY (DM) prints every sheet, one per page, and PRINT BLANK SHEET prints an empty sheet to fill in by hand.
+
+Campaigns: in PARTY, the top button (CAMPAIGN: NAME) opens the list. Each campaign keeps its own party, sheets, journeys and stored scenes. NEW adds one, rename it in place, OPEN switches (the page reloads; tap power again), × twice deletes. SAVE FILE downloads every campaign as one .srcd file (pictures inside, shaped like an SRC-D2 export). Both saves ask for a name first and add the date and time, the way the SRC-D2 dashboard names its saves: MY-TABLE_2026-12-02_19-30-05.srcd (or .zip, with the .srcd inside named the same). The last name you used is filled in; LOAD FILE reads one back and lets you pick which campaigns to add. Nothing is replaced. Maps, per-monster art and the book's notes are not part of a campaign: use the book's BACKUP for those.
+
+Maps: the compass, PARTY, MAP: LOAD a map picture (up to 8). Everything starts hidden.
 
 All pictures stay on this device and are never changed.
 
-Your pictures, your sounds: the compass, TABLE, ART: PORTRAIT. Pick one picture, or several at once: they go on this monster and the next ones in order, and each picture chooses its own sound from its colours (fire reds, sea blues, frost whites, forest greens, violets, ashes and shadows pick a kind of creature; from that come its voice, its preset and its weather). Flick through them to hear each one. Change whatever you like (dials, chords, PREV and NEXT presets); it is kept with that picture when you flick on. Hold ART: PORTRAIT for a fresh draw for the same picture. ART: RESET goes back to the monster's card and its stock sound. The stock presets are always there as a backup: PREV and NEXT (OUT, MONSTER).
+Your pictures, your sounds: the compass, MONSTER, ART: PORTRAIT. Pick one picture, or several at once: they go on this monster and the next ones in order, and each picture chooses its own sound from its colours (fire reds, sea blues, frost whites, forest greens, violets, ashes and shadows pick a kind of creature; from that come its voice, its preset and its weather). Flick through them to hear each one. Change whatever you like (dials, chords, PREV and NEXT presets); it is kept with that picture when you flick on. Hold ART: PORTRAIT for a fresh draw for the same picture. ART: RESET goes back to the monster's card and its stock sound. The stock presets are always there as a backup: PREV and NEXT (OUT, MONSTER).
 
 ### 3. YOUR SCENES
 
@@ -44,9 +87,9 @@ Find each monster you will need: flick the monster sideways, use RANDOM (OUT, MO
 
 Shape the sound if you like (PLAY and TONE). Set the weather of the place: hold WORLD (top row) and pick from RAIN, WIND, FIRE, SEA, RIVER, DRIPS, NIGHT, STORM. A tap on WORLD later takes it out and brings it back. SCORE (the wide chip under the weather) adds music: strings that compose as you play, in a key set by the monster's kind. INTENSITY (same menu) moves them from still chords to a driving pulse, and the DOOM CLOCK turns them stranger as it fills. They hush during breaks, and LEVEL and DISTANCE work on them like the weather.
 
-The compass, SCENES: tap STORE, then a scene (1 to 6). A scene keeps the monster, the sound, the weather, the air and the clock size. Store one for each place or fight you expect.
+The compass, SCENE, under STORED TABLES: tap STORE, then a scene (1 to 6). A scene keeps the monster, the sound, the weather, the air, the clock size and the scene picture. Store one for each place or fight you expect.
 
-LAIR ON (the compass, SCENES): every monster brings its own weather when it appears.
+LAIR ON (the compass, SCENE): every monster brings its own weather when it appears.
 
 ### 4. THE BOOK
 
@@ -76,7 +119,7 @@ Talk over the music: hold the monster (about a quarter second). The music dips w
 
 Change monster: flick it left (next) or right (previous). A slow hold is always TALK, never a change.
 
-Move to a prepared place: tap its scene in the compass, SCENES (or from the book's ♪). Notes you are holding with HOLD keep playing into the new sound.
+Move to a prepared place: tap its scene in the compass, SCENE (or from the book's ♪). Notes you are holding with HOLD keep playing into the new sound.
 
 Hits for moments: DANGER, STRIKE, DOOM, RISING, SCREAM, ROAR along the bottom. A natural 20 or a natural 1 in the book's dice plays one too.
 
@@ -86,7 +129,7 @@ Chords: PLAY, VOICING. A chip with a small corner mark has a second chord: hold 
 
 Top row: HOLD keeps notes ringing after you let go; FREEZE catches the sound and keeps it ringing; PULSE turns held chords into a rhythm; PANIC stops everything at once (Escape on a keyboard). Hold FREEZE or PULSE for their settings.
 
-DOOM CLOCK (the compass, CLOCK): 4, 6 or 8 segments. Each ADVANCE tightens the music and the weather and lights a segment around the radar. The last one strikes DOOM. RESET puts the mood back.
+DOOM CLOCK (the compass, AIR): 4, 6 or 8 segments. Each ADVANCE tightens the music and the weather and lights a segment around the radar. The last one strikes DOOM. RESET puts the mood back.
 
 Initiative: the book's TURNS. NEXT moves the turn; the party in VIEW follows.
 
@@ -110,10 +153,10 @@ FADE (OUT) ends the scene gently; hold it to change the length. REC (OUT) record
 
 LINK carries your choices from the device in your hand to the projector device, by camera: no internet, no Bluetooth, no pairing.
 
-On the projector device: the compass, LINK, WATCH. TAKES: PICTURE (the default) changes only what's on screen, right when your own device plays the sound. TAKES: PICTURE + SOUND also brings the sound, the weather, the clock and POLISH, right when the projector device is on the speakers. CAMERA: FRONT or BACK, whichever faces you.
+On the projector device: the compass, TABLE, LINK, WATCH. TAKES: PICTURE (the default) changes only what's on screen, right when your own device plays the sound. TAKES: PICTURE + SOUND also brings the sound, the weather, the clock and POLISH, right when the projector device is on the speakers. CAMERA: FRONT or BACK, whichever faces you.
 
 On your device, one SEND per change:
-- The table: the compass, LINK, SEND (or LINK in the book's ♪). An untouched stock sound sends a small QUICK CODE that reads from further away; a tweaked sound sends the FULL PATCH, so hold it closer.
+- The table: the compass, TABLE, LINK, SEND (or LINK in the book's ♪). An untouched stock sound sends a small QUICK CODE that reads from further away; a tweaked sound sends the FULL PATCH, so hold it closer.
 - The map: FOG, SEND sends what's revealed and whether it's on screen (the projector device needs the same map picture).
 - The breaks: SYSTEM, BREAKS, SEND TO SCENE. The projector device then breaks in step with you, and its pond comes up on its own.
 
