@@ -524,6 +524,8 @@ html.hgx #pw,html.hgx #vw,html.hgx .top,html.hgx #rd,html.hgx #hgdk,html.hgx #ap
 /* F40 */.kg>p.tkh{grid-column:1/-1;margin:4px 2px;font-size:10px;line-height:1.5;color:var(--dm);text-align:center}
 
 /* F41 */a.chip{text-decoration:none;font-family:inherit}
+
+/* F42 */#hgdk .mgw{display:flex;align-items:stretch;gap:4px}#hgdk .mgw .mg{flex:1;min-width:0}#hgdk .mt[hidden],#hgdk .mga[hidden]{display:none}#hgdk .mga{flex:0 0 28px;margin-top:6px;padding:0;border:0;border-radius:var(--rad);background:rgba(14,8,3,.38);color:var(--tx);font:400 28px/1 Georgia,serif;-webkit-tap-highlight-color:transparent}#hgdk .mga:active{background:rgba(var(--cr),.4)}#hgdk .mgp{flex:0 0 auto;color:var(--tx)}#hgdk .mgw .mt img{aspect-ratio:auto;height:var(--mih,auto)}#hgdk .mgw .mt span{min-height:0;height:2.4em;box-sizing:content-box}
 </style></head><body>
 <img class="bd" id="bd" alt=""><img id="scene" alt="" aria-hidden="true"><img class="hero" id="hero" alt="MONSTER"><div class="vg"></div><div id="fl"></div>
 <div id="hgmv" aria-hidden="true"><div class="box"><img alt=""><canvas></canvas></div></div><div id="app">
@@ -3388,7 +3390,17 @@ function hgWsTag(id){const s=((HGW.pool[id]|0)+1)%3;if(s)HGW.pool[id]=s;else del
  toast((s===1?"BOSS · ":s===2?"OUT · ":"IN THE RANDOM POOL · ")+hgMName(id)+(s===1?" · LEFT OUT OF RANDOM · TAP IT TO CALL IT":s===2?" · NOT DRAWN AT RANDOM":""))}
 function hgWsCall(id){if(id===cur){toast(hgMName(id)+" IS ON THE STAGE");return}const k=ord.indexOf(id),B=typeof HGS==="object"&&HGS;if(B)HGS.busy=1;try{if(k>=0)bi=k;plate(id)}finally{if(B)HGS.busy=0}
  try{hgPartyDraw()}catch(_){}const nm=hgMName(id);toast(nm+(HGW.pool[id]===1?" · BOSS":"")+" · ON THE STAGE");try{if(HGP.list.length)hgJourney("m",nm)}catch(_){}try{hgEmit("log",{text:"MONSTER · "+nm+(HGW.pool[id]===1?" · BOSS":"")})}catch(_){}}
-function hgWsMonStep(d){const g=HGW.mg;if(!g)return;let t=[...g.querySelectorAll(".mt")];if(!t.length){hgWsMonPaint();t=[...g.querySelectorAll(".mt")]}if(!t.length)return;const i=t.findIndex(b=>+b.dataset.id===cur),j=i<0?(d>0?0:t.length-1):(i+d+t.length)%t.length,b=t[j];hgWsCall(+b.dataset.id);try{b.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(_){}}
+function hgWsMonFit(how){const g=HGW.mg;if(!g||!g.isConnected)return;const p=g.closest(".pane"),dp=g.closest(".dp");if(!p||!dp||!p.classList.contains("on"))return;const t=[...g.querySelectorAll(".mt")];if(!t.length)return;
+ dp.scrollTop=0;const cs=getComputedStyle(g),cols=Math.max(1,cs.gridTemplateColumns.split(" ").filter(Boolean).length),gap=parseFloat(cs.rowGap)||6,v=t.find(b=>!b.hidden)||t[0],sp=v.querySelector("span"),
+  bd=(v.offsetHeight-v.clientHeight)||2,lh=sp?sp.offsetHeight:20,ih0=Math.max(40,(v.clientWidth||70)*4/3),
+  av=dp.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(dp).paddingBottom)||0)-g.getBoundingClientRect().top-(parseFloat(cs.paddingTop)||0)-2,
+  fit=r=>(av+gap)/r-gap-lh-bd;let rows=Math.max(1,Math.floor((av+gap)/(ih0+lh+bd+gap))),ih=Math.min(ih0,fit(rows));if(fit(rows+1)>=ih0*.72){rows++;ih=fit(rows)}ih=Math.max(30,Math.floor(ih));
+ const pv=ih+"px";if(g.style.getPropertyValue("--mih")!==pv)g.style.setProperty("--mih",pv);const per=cols*rows,n=Math.max(1,Math.ceil(t.length/per));
+ if(how==="cur"){const i=t.findIndex(b=>+b.dataset.id===cur);if(i>=0)HGW.mpg=Math.floor(i/per)}HGW.mpg=(((HGW.mpg|0)%n)+n)%n;
+ t.forEach((b,i)=>{const h=Math.floor(i/per)!==HGW.mpg;if(b.hidden!==h)b.hidden=h});
+ [HGW.mgl,HGW.mgr].forEach((a,k)=>{if(!a)return;if(a.hidden!==(n<2))a.hidden=n<2;a.setAttribute("aria-label",(k?"NEXT":"PREVIOUS")+" MONSTERS · PAGE "+(HGW.mpg+1)+" OF "+n)});
+ if(HGW.mgp){const x=n<2?"":(HGW.mpg+1)+"/"+n;if(HGW.mgp.textContent!==x)HGW.mgp.textContent=x}}
+function hgWsMonPg(d){HGW.mpg=(HGW.mpg|0)+d;hgWsMonFit()}
 let hgWsIO=null;
 function hgWsMonPaint(){const g=HGW.mg;if(!g)return;g.textContent="";if(hgWsIO)hgWsIO.disconnect();
  hgWsIO="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){hgWsIO.unobserve(e.target);const im=e.target.querySelector("img");if(im&&!im.src)hgWsThumb(im,+e.target.dataset.id)}}),{root:g.closest(".dp"),rootMargin:"120px"}):null;
@@ -3396,8 +3408,8 @@ function hgWsMonPaint(){const g=HGW.mg;if(!g)return;g.textContent="";if(hgWsIO)h
  ids.forEach(id=>{const b=hgEl("button","mt"),im=hgEl("img"),i=hgEl("i"),s=hgEl("span"),tg=HGW.pool[id]|0;b.type="button";b.dataset.id=id;im.alt="";im.decoding="async";s.textContent=hgMName(id);
   i.textContent=tg===1?"BOSS":tg===2?"OUT":"";i.hidden=!tg;if(tg)b.classList.add(tg===1?"boss":"out");b.classList.toggle("on",id===cur);b.append(im,i,s);
   b.setAttribute("aria-label",hgMName(id)+(tg===1?", BOSS":tg===2?", OUT OF RANDOM":"")+". TAP: ON THE STAGE. HOLD: RANDOM POOL, BOSS OR OUT");
-  b.onclick=()=>hgWsCall(id);hgHold(b,()=>hgWsTag(id));g.appendChild(b);if(hgWsIO)hgWsIO.observe(b);else hgWsThumb(im,id)})}
-function hgWsMonUI(){try{hgFtMonNew();hgFtQ()}catch(_){}try{hgCUI()}catch(_){}if(HGW.mg)HGW.mg.querySelectorAll(".mt").forEach(b=>b.classList.toggle("on",+b.dataset.id===cur));const m=document.querySelector("#hgst .mn");if(m)m.textContent=hgMName(cur)+(HGW.pool[cur]===1?" · BOSS":"")}
+  b.onclick=()=>hgWsCall(id);hgHold(b,()=>hgWsTag(id));g.appendChild(b);if(hgWsIO)hgWsIO.observe(b);else hgWsThumb(im,id)});requestAnimationFrame(()=>hgWsMonFit("cur"))}
+function hgWsMonUI(){try{hgFtMonNew();hgFtQ()}catch(_){}try{hgCUI()}catch(_){}if(HGW.mg){HGW.mg.querySelectorAll(".mt").forEach(b=>b.classList.toggle("on",+b.dataset.id===cur));hgWsMonFit("cur")}const m=document.querySelector("#hgst .mn");if(m)m.textContent=hgMName(cur)+(HGW.pool[cur]===1?" · BOSS":"")}
 /* the stage */
 function hgWsScUI(){const st=document.getElementById("hgst");if(st){const r=HGW.lib.find(x=>x.id===HGW.scn),i=hgWsIx(),n=HGW.lib.length;
   st.querySelector(".sl").textContent=r?r.name:(n?"THE MONSTER'S OWN SCENE":"NO SCENE PICTURES · ADD SCENES BELOW");st.querySelector(".sn").textContent=n?(i+1)+" / "+n:"";
@@ -3407,7 +3419,7 @@ function hgWsScUI(){const st=document.getElementById("hgst");if(st){const r=HGW.
   const c=hgPicCh(r.name);if(c!==null&&c!==ch){const t=hgEl("b");t.textContent="CH "+c;b.appendChild(t)}ch=c;b.classList.toggle("on",r.id===HGW.scn);b.onclick=()=>hgWsPick(r.id);b.setAttribute("aria-label","SCENE "+(k+1)+" OF "+HGW.lib.length+": "+r.name);ss.appendChild(b)});
  if(!HGW.lib.length){const e=hgEl("div","em");e.textContent="ADD SCENE PICTURES, SEVERAL AT ONCE. NAMES LIKE 1-1, 1-2, 2-1 SET THE ORDER; THE ARROWS ON THE STAGE STEP THROUGH THEM.";ss.appendChild(e)}
  const on=ss.querySelector("button.on");if(on&&HGW.pane==="SCENE")try{on.scrollIntoView({block:"nearest",inline:"center"})}catch(_){}}
-var hgStQ=0;function hgStFitQ(){if(hgStQ)return;hgStQ=requestAnimationFrame(()=>{hgStQ=0;hgStFit()})}
+var hgStQ=0;function hgStFitQ(){if(hgStQ)return;hgStQ=requestAnimationFrame(()=>{hgStQ=0;hgStFit();try{hgWsMonFit("cur")}catch(_){}})}
 function hgStFit(){const h=document.documentElement,st=document.getElementById("hgst");if(!st||!h.classList.contains("wst"))return;const fr=st.querySelector(".fr"),app=$("#app"),V=app.classList.contains("v"),
  sc=h.classList.contains("sc")&&sceneEl.naturalWidth>0,a=sc?Math.min(2.4,Math.max(1.2,sceneEl.naturalWidth/sceneEl.naturalHeight)):16/9,vw=innerWidth,vh=innerHeight,sl=vw>vh&&vh<=520;h.classList.toggle("wsl",sl);
  let W,H,X,Y;if(V){W=Math.min(vw,vh*a);H=W/a;X=(vw-W)/2;Y=(vh-H)/2;fr.style.width=Math.round(W)+"px";fr.style.height=Math.round(H)+"px"}else{const tb=$(".top").getBoundingClientRect().bottom,ht=$("#hits").getBoundingClientRect().height+12,
@@ -3415,7 +3427,7 @@ function hgStFit(){const h=document.documentElement,st=document.getElementById("
   h.style.setProperty("--sth",Math.round(H+4)+"px");h.style.setProperty("--stcw",Math.round(W+8)+"px");fr.style.width=Math.round(W)+"px";fr.style.height=Math.round(H)+"px";const r=fr.getBoundingClientRect();X=r.left;Y=r.top;W=r.width;H=r.height}
  h.style.setProperty("--stx",X+"px");h.style.setProperty("--sty",Y+"px");h.style.setProperty("--stw",W+"px");h.style.setProperty("--sthh",H+"px");h.style.setProperty("--sthw",Math.min(W,H*.5625)+"px");hgFtQ()}
 function hgDkTab(t){if(!HGW.pn[t])return;HGW.pane=HGW.tab=t;try{localStorage.setItem("hg_wdk",t)}catch(_){}HGW.dk.querySelectorAll(".dt button").forEach(b=>{const on=b.dataset.t===t;b.classList.toggle("on",on);b.setAttribute("aria-selected",String(on))});
- for(const k in HGW.pn)HGW.pn[k].classList.toggle("on",k===t);if(t==="MONSTER"&&!HGW.mg.childElementCount)hgWsMonPaint();if(t==="SCENE")hgWsScUI()}
+ for(const k in HGW.pn)HGW.pn[k].classList.toggle("on",k===t);if(t==="MONSTER"&&!HGW.mg.childElementCount)hgWsMonPaint();if(t==="MONSTER")requestAnimationFrame(()=>hgWsMonFit("cur"));if(t==="SCENE")hgWsScUI()}
 function hgWxHome(){const p=PW.WEATHER&&PW.WEATHER[0];if(!p||!HGW.wx)return;const d=$("#dd");if(hgWsOnS()){if(!d.hidden&&d.dataset.p==="WEATHER")ddClose();if(p.parentNode!==HGW.wx)HGW.wx.appendChild(p);p.hidden=false}
  else if(p.parentNode!==d){d.appendChild(p);p.hidden=!(!d.hidden&&d.dataset.p==="WEATHER")}}
 const hgWsOnS=()=>document.documentElement.classList.contains("wst");
@@ -3428,8 +3440,8 @@ function hgDkBuild(){const app=$("#app"),st=hgEl("div"),fr=hgEl("div","fr"),ui=h
  let p=HGW.pn.SCENE,r=hgEl("div","rw");head(p,"SCENE PICTURES");
  r.append(hgBtn("‹ PREV",()=>hgWsStep(-1),"chip"),hgBtn("NEXT ›",()=>hgWsStep(1),"chip"),hgBtn("SHUFFLE",hgWsShuffle,"chip"),hgBtn("ADD SCENES",()=>hgWsIn.click(),"chip"));const rm=hgBtn("REMOVE",()=>hgWsRemove(rm),"chip");r.appendChild(rm);p.appendChild(r);
  HGW.ss=hgEl("div","ss");p.appendChild(HGW.ss);head(p,"STORED TABLES (MONSTER, SOUND, WEATHER, SCENE)");mv(p,"SCENES");
- p=HGW.pn.MONSTER;head(p,"MONSTERS · TAP: ON THE STAGE · HOLD: POOL, BOSS, OUT");r=hgEl("div","rw");const rn=hgBtn("RANDOM",()=>hgEncounter(),"chip"),cad=hgBtn("ADD MONSTERS",()=>hgCIn.click(),"chip"),crm=hgBtn("REMOVE",function(){if(!hgIsC(cur))return;if(!this._a){this._a=1;this.textContent="TAP AGAIN TO REMOVE "+hgMName(cur);setTimeout(()=>{if(this._a)hgCUI()},2500);return}hgCDel(cur)},"chip");HGC.rm=crm;crm.hidden=true;cad.setAttribute("aria-label","ADD MONSTER PICTURES: 3_FROST-WYRM.JPG IS CUSTOM MONSTER 3, 12.JPG IS NEW ART FOR MONSTER 12, ANY OTHER NAME IS A NEW CUSTOM MONSTER");rn.setAttribute("aria-label","A RANDOM MONSTER FROM THE POOL, INTO THIS SCENE. BOSS AND OUT MONSTERS ARE NEVER DRAWN");r.append(rn,cad,crm);
- const tw=PW.TABLE&&PW.TABLE[0];if(tw)[...tw.querySelectorAll(".chip")].filter(c=>/^ART: /.test(c.textContent)).forEach(c=>r.appendChild(c));const mpv=hgBtn("\u2039 PREV",()=>hgWsMonStep(-1),"chip"),mnx=hgBtn("NEXT \u203a",()=>hgWsMonStep(1),"chip");mpv.setAttribute("aria-label","PREVIOUS MONSTER IN THE LIST, ON THE STAGE");mnx.setAttribute("aria-label","NEXT MONSTER IN THE LIST, ON THE STAGE");r.append(mpv,mnx);p.appendChild(r);HGW.mg=hgEl("div","mg");p.appendChild(HGW.mg);
+ p=HGW.pn.MONSTER;{const mh=head(p,"MONSTERS · TAP: ON THE STAGE · HOLD: POOL, BOSS, OUT");HGW.mgp=hgEl("span","mgp");mh.appendChild(HGW.mgp)}r=hgEl("div","rw");const rn=hgBtn("RANDOM",()=>hgEncounter(),"chip"),cad=hgBtn("ADD MONSTERS",()=>hgCIn.click(),"chip"),crm=hgBtn("REMOVE",function(){if(!hgIsC(cur))return;if(!this._a){this._a=1;this.textContent="TAP AGAIN TO REMOVE "+hgMName(cur);setTimeout(()=>{if(this._a)hgCUI()},2500);return}hgCDel(cur)},"chip");HGC.rm=crm;crm.hidden=true;cad.setAttribute("aria-label","ADD MONSTER PICTURES: 3_FROST-WYRM.JPG IS CUSTOM MONSTER 3, 12.JPG IS NEW ART FOR MONSTER 12, ANY OTHER NAME IS A NEW CUSTOM MONSTER");rn.setAttribute("aria-label","A RANDOM MONSTER FROM THE POOL, INTO THIS SCENE. BOSS AND OUT MONSTERS ARE NEVER DRAWN");r.append(rn,cad,crm);
+ const tw=PW.TABLE&&PW.TABLE[0];if(tw)[...tw.querySelectorAll(".chip")].filter(c=>/^ART: /.test(c.textContent)).forEach(c=>r.appendChild(c));p.appendChild(r);HGW.mg=hgEl("div","mg");{const mw=hgEl("div","mgw");HGW.mgl=hgBtn("\u2039",()=>hgWsMonPg(-1),"mga");HGW.mgr=hgBtn("\u203a",()=>hgWsMonPg(1),"mga");mw.append(HGW.mgl,HGW.mg,HGW.mgr);p.appendChild(mw)}
  p=HGW.pn.PARTY;head(p,"PARTY · HOLD PARTY: ENCOUNTER · HOLD SHOWN: FACE-OFF");mv(p,"PARTY");head(p,"MAP");mv(p,"MAP");
  p=HGW.pn.AIR;p.classList.add("pw");head(p,"WEATHER");HGW.wx=hgEl("div");p.appendChild(HGW.wx);head(p,"DOOM CLOCK");mv(p,"CLOCK");
  p=HGW.pn.TABLE;p.classList.add("pw");head(p,"TABLE");mv(p,"TABLE");head(p,"LINK");mv(p,"LINK");
