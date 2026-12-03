@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
+<link rel="privacy-policy" href="privacy.html">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; media-src 'self' blob: data:; worker-src blob:; frame-src 'self'; child-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>HEARTHGLOAM // TABLE</title>
@@ -521,6 +522,8 @@ html.hgx #pw,html.hgx #vw,html.hgx .top,html.hgx #rd,html.hgx #hgdk,html.hgx #ap
 /* F39 SAVE dialog */#hgsv{position:fixed;inset:0;z-index:2600;display:flex;align-items:center;justify-content:center;background:rgba(5,3,1,.8);padding:12px}#hgsv .pb{width:min(520px,100%);max-height:min(680px,100%);display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid var(--c);border-radius:8px;background:#120a04;background-image:linear-gradient(180deg,rgba(255,221,180,.08),transparent 38%)}#hgsv h3{margin:0;font-size:11px;color:var(--c);font-weight:700}#hgsv .pl{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:6px;overscroll-behavior:contain}#hgsv .pl p{color:var(--dm);font-size:11px;line-height:1.7;text-align:center;margin:14px 6px}#hgsv input{font:400 15px/1.3 Georgia,"Times New Roman",serif;color:var(--tx);background:rgba(14,8,3,.6);border:1px solid rgba(201,182,156,.4);border-radius:4px;padding:7px 8px;min-width:0;width:100%;box-sizing:border-box;-webkit-user-select:text;user-select:text}#hgsv input{text-transform:uppercase}#hgsv .pr{display:grid;grid-template-columns:1fr 78px 38px;gap:8px;align-items:center}#hgsv button{font:inherit;color:var(--dm);background:rgba(14,8,3,.35);border:1px solid rgba(201,182,156,.45);border-radius:4px;min-height:36px;padding:6px 10px;cursor:pointer;text-transform:uppercase}#hgsv button.go{color:var(--c);border-color:var(--c)}#hgsv button:disabled{opacity:.4;cursor:default}#hgsv .pf{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}#hgsv .pr{grid-template-columns:1fr}#hgsv .pl p{margin:2px 4px;overflow-wrap:anywhere;text-transform:none}
 
 /* F40 */.kg>p.tkh{grid-column:1/-1;margin:4px 2px;font-size:10px;line-height:1.5;color:var(--dm);text-align:center}
+
+/* F41 */a.chip{text-decoration:none;font-family:inherit}
 </style></head><body>
 <img class="bd" id="bd" alt=""><img id="scene" alt="" aria-hidden="true"><img class="hero" id="hero" alt="MONSTER"><div class="vg"></div><div id="fl"></div>
 <div id="hgmv" aria-hidden="true"><div class="box"><img alt=""><canvas></canvas></div></div><div id="app">
@@ -1780,7 +1783,7 @@ const slots=()=>{try{return JSON.parse(localStorage.getItem("hg_slots"))||[]}cat
  KB(cols.OUT[1],"MASTER",["vol","hp"]);
  {const q=pn(cols.OUT[1],"ACCESS");let ls={};try{ls=JSON.parse(localStorage.getItem("hg_a11y"))||{}}catch(_){}
  const sv=()=>{try{localStorage.setItem("hg_a11y",JSON.stringify(ls))}catch(_){}},ap=()=>{document.documentElement.classList.toggle("lt",!!ls.lt);CALM=RM||!!ls.calm;document.documentElement.classList.toggle("calm",CALM);if(CALM){hero.style.transform="";hero.style.filter=""}};
- chip(q,"BIG TEXT",ls.lt,b=>{ls.lt=!ls.lt;b.classList.toggle("on",!!ls.lt);sv();ap()});chip(q,"CALM FX",ls.calm,b=>{ls.calm=!ls.calm;b.classList.toggle("on",!!ls.calm);sv();ap()});chip(q,"SYSTEM",0,()=>hgSysOpen()).setAttribute("aria-label","SYSTEM: BATTERY SAVER, NETWORK KILL, THEME");ap()}
+ chip(q,"BIG TEXT",ls.lt,b=>{ls.lt=!ls.lt;b.classList.toggle("on",!!ls.lt);sv();ap()});chip(q,"CALM FX",ls.calm,b=>{ls.calm=!ls.calm;b.classList.toggle("on",!!ls.calm);sv();ap()});chip(q,"SYSTEM",0,()=>hgSysOpen()).setAttribute("aria-label","SYSTEM: BATTERY SAVER, NETWORK KILL, THEME");{const pa=document.createElement("a");pa.className="chip";pa.href="privacy.html";pa.target="_blank";pa.rel="noopener";pa.textContent="PRIVACY";pa.setAttribute("aria-label","PRIVACY POLICY, OPENS IN A NEW TAB");q.appendChild(pa)}ap()}
  g=pn(cols.OUT[1],"PATCH");g.classList.add("g2","gs");const mb=chip(g,"SAVE",0,b=>{sm=!sm;b.classList.toggle("on",!!sm)});mb.style.borderColor="rgba(226,72,52,.7)";
  for(let i=0;i<6;i++)sb.push(chip(g,"SLOT "+(i+1),0,()=>{const a=slots();if(sm){a[i]=snap();try{localStorage.setItem("hg_slots",JSON.stringify(a))}catch(_){showErr("SAVE BLOCKED")}sm=0;mb.classList.remove("on")}else if(a[i])setP(a[i]);drawSl()}));drawSl();
  chip(g,"EXPORT",0,()=>dl(new Blob([JSON.stringify(trPack(snap()),null,1)],{type:"application/json"}),"hearthgloam-"+(pnm||"patch").toLowerCase().replace(/\W+/g,"-")+".json"));
