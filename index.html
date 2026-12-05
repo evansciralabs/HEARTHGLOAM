@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <link rel="privacy-policy" href="privacy.html">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-b9PTq1WK5PDvjaQy3X0dtoKRwvohaKW5KoHifQ6bmPQ=' 'sha256-vp3hu3zDLdljRo99Os5guYgSnLvxM1RXUUkTxmvGBcA=' 'sha256-IpuH3ZNZtS1zpa4y0KueF5NzTjCfvGBVGfwB/1fUjMI=' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; media-src 'self' blob: data:; worker-src blob:; frame-src 'self'; child-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-b9PTq1WK5PDvjaQy3X0dtoKRwvohaKW5KoHifQ6bmPQ=' 'sha256-Vm4NU1nr5RZNp7+vYovBhfUcJegMcHyv6tC1bW2/3cA=' 'sha256-IpuH3ZNZtS1zpa4y0KueF5NzTjCfvGBVGfwB/1fUjMI=' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; media-src 'self' blob: data:; worker-src blob:; frame-src 'self'; child-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>HEARTHGLOAM // TABLE</title>
 <meta name="description" content="A sound instrument for tabletop role-playing games, built on KAIJU-BLUE. Score the story live from a phone.">
 <meta property="og:title" content="HEARTHGLOAM // TABLE">
-<meta name="theme-color" content="#0d0806"><meta name="hg-build" content="F49 · fork of KAIJU-BLUE B17.1 + B17.5-B17.9 · DEC 4">
+<meta name="theme-color" content="#0d0806"><meta name="hg-build" content="F50 · fork of KAIJU-BLUE B17.1 + B17.5-B17.9 · DEC 5">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3c2 6 9 9 9 17a9 9 0 0 1-18 0c0-5 3-7 4-11 2 3 3 4 4 7 2-4 2-8 1-13z' fill='none' stroke='%23e8a33d' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='22' r='3' fill='%23e24834'/%3E%3C/svg%3E">
 <style>
@@ -530,7 +530,8 @@ html.hgx #pw,html.hgx #vw,html.hgx .top,html.hgx #rd,html.hgx #hgdk,html.hgx #ap
 /* F47 */.rt{position:relative}.rt::before{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px}
 
 /* B17.4 */.rt{position:relative}.rt::before{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px}
-.wk:focus-visible,.bk:focus-visible{outline:2px solid #fff;outline-offset:-3px;z-index:3}</style></head><body><button id="pw" class="off" aria-label="POWER" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8"/><path d="M6.4 6.9a8 8 0 1 0 11.2 0"/></svg><i></i></button>
+.wk:focus-visible,.bk:focus-visible{outline:2px solid #fff;outline-offset:-3px;z-index:3}.wx .scd{flex:1 1 100%;text-align:center;font:600 10px/1 var(--mono,monospace);letter-spacing:.32em;color:var(--dim,#9a8f7f);margin:8px 0 2px;opacity:.8}
+</style></head><body><button id="pw" class="off" aria-label="POWER" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8"/><path d="M6.4 6.9a8 8 0 1 0 11.2 0"/></svg><i></i></button>
 <img class="bd" id="bd" alt=""><img id="scene" alt="" aria-hidden="true"><img class="hero" id="hero" alt="MONSTER"><div class="vg"></div><div id="fl"></div>
 <div id="hgmv" aria-hidden="true"><div class="box"><img alt=""><canvas></canvas></div></div><div id="app">
 <button class="vwg" id="vw" aria-pressed="false" aria-label="VIEW"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
@@ -1388,7 +1389,7 @@ let huB=null,spb=null;const hdrag=()=>document.documentElement.classList.toggle(
  Stereo stems feed their own side; front and rear together split 0.8 / 0.6 (the front tilt the book recommends for ambience). SPACE crosses sides in the rears so they stay decorrelated from the fronts; MUSIC and SFX rears run 12 ms late so precedence keeps the image in front. A centre added to the sides is a -6 dB "shouldered" mid feed. Mono stems spread with equal power, front-weighted. The beast pans pairwise between the two active speakers around its bearing, never more than two at once (the Lucasfilm rule).
  LFE: the stem sends are summed, low-passed at 120 Hz (6th order, -48 dB by 300 Hz: the book asks for a steep LFE band limit) and scaled by the SUB energizer, from off to +10 dB in band; the 5.1 file carries it 10 dB down, as the standard expects, and the stereo fold plays it back at full weight.
  What you hear: STEREO (FIXED or ROAM) is a power fold of each stem's routing, the rear part tinted by the front-to-rear timbre dip of Fig. 6-1; ROAM 3D renders the rears as virtual speakers (HRTF at +/-110 degrees) for headphones; OUT 5.1 (offered only on a 6-channel output) plays the bed itself. The 5.1 print records the bed through the same master compression as the stereo program, applied as one linked gain, so all six channels move together. */
-const KJ_BUILD="F49 · DEC 4 · fork of KAIJU-BLUE B17.1 + B17.5-B17.9";try{console.info("HEARTHGLOAM // TABLE · "+KJ_BUILD)}catch(_){}
+const KJ_BUILD="F50 · DEC 5 · fork of KAIJU-BLUE B17.1 + B17.5-B17.9";try{console.info("HEARTHGLOAM // TABLE · "+KJ_BUILD)}catch(_){}
 const AR_SP=["L","R","C","LFE","LS","RS"],AR_5=["L","R","C","LS","RS"],AR_A={L:-30,R:30,C:0,LS:-110,RS:110},AR_RE={LS:1,RS:1},AR_TAU=.012,AR_K=.35,AR_N2=1/Math.sqrt(1+.35*.35),arPairOn=B=>((B.L||0)+(B.R||0)+(B.C||0))>1e-4&&((B.LS||0)+(B.RS||0))>1e-4,AR_F={L:[1,0],R:[0,1],C:[.7071,.7071],LS:[1,0],RS:[0,1]},
  AR_S=["MUS","BST","SFX","SPC"],AR_N={MUS:"MUSIC",BST:"BEAST",SFX:"SFX",SPC:"SPACE"},AR_C={MUS:"58,216,255",BST:"226,72,52",SFX:"255,176,46",SPC:"165,139,255"},AR_LC="182,255,59",
  AR_PRE={STAGE:{MUS:"L R",BST:"L R C LS RS",SFX:"C",SPC:"L R LS RS",sub:"BST SFX"},WRAP:{MUS:"L R C LS RS",BST:"L R C LS RS",SFX:"L R C",SPC:"L R LS RS",sub:"MUS BST SFX"},FRONT:{MUS:"L R",BST:"L R C LS RS",SFX:"C",SPC:"L R",sub:"BST SFX"}},
@@ -2083,21 +2084,21 @@ function hgCarryDo(fn,lab){const keep=hold&&hgCarry.size?[...hgCarry.values()].m
    swells, more thunder). The bus enters the limiter input (lmIn), so the -1 dBFS ceiling holds and TALK dips it with the rest; it is not part of
    a patch and does not go into the instrument's own reverb, so KAIJU-BLUE's tail guard never sees it. FADE fades it; PANIC and power-off stop it;
    a patch change does not (setP's internal panic is marked soft). */
-var W={on:{},bed:{},lv:.55,dist:.3,int:.5,bus:null,out:null,lp:null,dry:null,wet:null,cv:null,cvOn:0,cvT:0,nb:null,buf:{},thT:0,chip:{},fadeT:0};
+var W={on:{},bed:{},lv:.55,dist:.3,int:.5,sl:.55,sm:.5,sf:1,sk:-1,sb:null,bus:null,out:null,lp:null,dry:null,wet:null,cv:null,cvOn:0,cvT:0,nb:null,buf:{},thT:0,chip:{},fadeT:0};
 if(typeof TALK_DB!=="number")TALK_DB=-12;
-try{const v=JSON.parse(localStorage.getItem("hg_world")||"null");if(v){["lv","dist","int"].forEach(k=>{if(isFinite(+v[k]))W[k]=cl(+v[k])});if([-6,-12,-18].includes(+v.talk))TALK_DB=+v.talk}}catch(_){}
-const wSave=()=>{try{let v={};try{v=JSON.parse(localStorage.getItem("hg_world")||"{}")||{}}catch(_){}Object.assign(v,{lv:W.lv,dist:W.dist,int:W.int,talk:TALK_DB,pol:(typeof hgPol==="object"?hgPol.mode:0)});localStorage.setItem("hg_world",JSON.stringify(v))}catch(_){}};
+try{const v=JSON.parse(localStorage.getItem("hg_world")||"null");if(v){["lv","dist","int","sl","sm"].forEach(k=>{if(isFinite(+v[k]))W[k]=cl(+v[k])});if(v.sf===0||v.sf===1)W.sf=v.sf;if(Number.isInteger(v.sk)&&v.sk>=-1&&v.sk<12)W.sk=v.sk;if([-6,-12,-18].includes(+v.talk))TALK_DB=+v.talk}}catch(_){}
+const wSave=()=>{try{let v={};try{v=JSON.parse(localStorage.getItem("hg_world")||"{}")||{}}catch(_){}Object.assign(v,{lv:W.lv,dist:W.dist,int:W.int,sl:W.sl,sm:W.sm,sf:W.sf,sk:W.sk,talk:TALK_DB,pol:(typeof hgPol==="object"?hgPol.mode:0)});localStorage.setItem("hg_world",JSON.stringify(v))}catch(_){}};
 /* level trims, measured: each bed alone at the defaults lands near -29 dBFS RMS after the limiter (rain, sea, wind were 3-5 dB hot, night 8 dB quiet) */
 const WTRIM={score:.36,rain:.56,wind:.7,fire:1,sea:.56,river:1,drips:1,night:2.5,storm:1};
 const BEDS=[["RAIN","rain"],["WIND","wind"],["FIRE","fire"],["SEA","sea"],["RIVER","river"],["DRIPS","drips"],["NIGHT","night"],["STORM","storm"]];
 function wRoom(){const sr=ac.sampleRate,n=Math.round(sr*2.2),b=ac.createBuffer(2,n,sr);for(let c=0;c<2;c++){const d=b.getChannelData(c);let lp=0;for(let i=0;i<n;i++){const t=i/sr,env=Math.exp(-t*3.1)*(t<.012?t/.012:1),x=Math.random()*2-1;lp+=(x-lp)*(.55-.4*Math.min(1,t/2.2));d[i]=lp*env*.5}}return b}
 function wInit(){if(W.bus||!ac)return;W.bus=G_(1);W.lp=BQ("lowpass",18000,.5);W.dry=G_(1);W.wet=G_(0);W.out=G_(0);W.cv=ac.createConvolver();W.cv.buffer=wRoom();
- W.bus.connect(W.lp);W.lp.connect(W.dry);W.lp.connect(W.wet);W.cv.connect(W.out);W.dry.connect(W.out);W.out.connect(lmIn);
+ W.bus.connect(W.lp);W.lp.connect(W.dry);W.lp.connect(W.wet);W.cv.connect(W.out);W.dry.connect(W.out);W.out.connect(lmIn);W.sb=G_(0);W.sb.connect(lmIn);
  const sr=ac.sampleRate,n=Math.round(sr*7.3),b=ac.createBuffer(2,n,sr);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=Math.random()*2-1}W.nb=b;wMix(0)}
 /* the room (a convolver) is only fed while a bed plays, and let go 3 s after the last one stops, so an idle WORLD costs nothing */
 function wCv(){const any=Object.values(W.on).some(Boolean);clearTimeout(W.cvT);if(any&&!W.cvOn){W.wet.connect(W.cv);W.cvOn=1}else if(!any&&W.cvOn){W.cvT=setTimeout(()=>{try{W.wet.disconnect(W.cv)}catch(_){}W.cvOn=0},3000)}}
 function wMix(tc){if(!W.out)return;const t=ac.currentTime,c=tc==null?.25:tc,lvl=W.fadeT?0:Math.pow(W.lv,2)*1.6,d=W.dist,anyOn=Object.values(W.on).some(Boolean);
- W.out.gain.setTargetAtTime(anyOn?lvl:0,t,c);W.lp.frequency.setTargetAtTime(18000*Math.pow(2600/18000,d),t,c);W.dry.gain.setTargetAtTime(1-.55*d,t,c);W.wet.gain.setTargetAtTime(.06+.7*d,t,c)}
+ const bedOn=BEDS.some(b=>W.on[b[1]]);W.out.gain.setTargetAtTime(bedOn?lvl:0,t,c);if(W.sb)W.sb.gain.setTargetAtTime(W.on.score&&!W.fadeT?Math.pow(W.sl,2)*1.35:0,t,c);W.lp.frequency.setTargetAtTime(18000*Math.pow(2600/18000,d),t,c);W.dry.gain.setTargetAtTime(1-.55*d,t,c);W.wet.gain.setTargetAtTime(.06+.7*d,t,c)}
 /* sources: looping noise at a random point, an LFO onto any param, rendered event loops */
 const wNz=(t)=>{const s=ac.createBufferSource();s.buffer=W.nb;s.loop=true;s.start(t,Math.random()*7);return s};
 const wLfo=(f,dep,param,t,type)=>{const o=ac.createOscillator();o.type=type||"sine";o.frequency.value=f;const g=G_(dep);o.connect(g);g.connect(param);o.start(t);return o};
@@ -2110,7 +2111,7 @@ const RENDER={
  drips:(L,R,n,sr)=>{const k=Math.max(3,Math.round(n/sr*.8));for(let e=0;e<k;e++){const i=Math.floor(Math.random()*n),f0=700+Math.random()*1500,len=Math.round(sr*.18);let ph=0;ev(L,R,i,len,Math.random()*1.6-.8,.25+Math.random()*.35,j=>{const t=j/sr,f=f0*(1+1.6*Math.min(1,t/.045));ph+=2*Math.PI*f/sr;return Math.sin(ph)*Math.exp(-t*24)*(t<.002?t/.002:1)})}},
  crickets:(L,R,n,sr)=>{const ins=4;for(let a=0;a<ins;a++){const fc=3900+Math.random()*900,per=.7+Math.random()*.6,pan=Math.random()*1.6-.8,amp=.18+Math.random()*.12;let t0=Math.random()*per;while(t0<n/sr){const pulses=3+Math.floor(Math.random()*2);for(let p=0;p<pulses;p++){const i=Math.round((t0+p*.034)*sr),len=Math.round(sr*.022);let ph=0;ev(L,R,i,len,pan,amp,j=>{ph+=2*Math.PI*fc/sr;return Math.sin(ph)*Math.sin(Math.PI*j/len)})}t0+=per*(.85+Math.random()*.3)}}}};
 /* each bed: build(t) returns {g (its level node), stop(t), int(v)} */
-function wBed(kind,t){const g=G_(0),N=[],add=x=>(N.push(x),x),I=()=>W.int;g.connect(W.bus);const B={g,N,set:null};
+function wBed(kind,t){const g=G_(0),N=[],add=x=>(N.push(x),x),I=()=>W.int;g.connect(kind==="score"&&W.sb?W.sb:W.bus);const B={g,N,set:null};
  if(kind==="rain"){const s=add(wNz(t)),hp=BQ("highpass",900,.7),lp=BQ("lowpass",5200,.7),a=G_(.32);s.connect(hp);hp.connect(lp);lp.connect(a);a.connect(g);add(wLfo(.05,.06,a.gain,t));
   const d1=add(wLoop(wRender("drops",4.1,24000,RENDER.drops),t)),d2=add(wLoop(wRender("drops",5.3,24000,RENDER.drops),t,.93)),dg=G_(.8);d1.connect(dg);d2.connect(dg);dg.connect(g);
   B.set=v=>{a.gain.setTargetAtTime(.18+.4*v,ac.currentTime,.4);dg.gain.setTargetAtTime(.35+1.1*v,ac.currentTime,.4);lp.frequency.setTargetAtTime(3800+2600*v,ac.currentTime,.4)}}
@@ -2144,7 +2145,7 @@ function wSet(kind,on){on=!!on;if(on&&st!==2){toast("POWER FIRST");return}if(on=
  if(W.chip[kind])W.chip[kind].classList.toggle("on",on);hgWdUI();wCv();wMix();if(!(typeof HGS==="object"&&HGS&&HGS.q))try{hgEmit("log",{text:"WORLD · "+kind.toUpperCase()+(on?" ON":" OFF")})}catch(_){}}
 function wInt(v){W.int=cl(v);Object.values(W.bed).forEach(b=>b.set&&b.set(W.int));wSave()}
 function hgWorldStop(te){Object.keys(W.bed).forEach(k=>wSet(k,0));clearTimeout(W.thT)}
-function hgWorldFade(T){if(!W.out||!Object.values(W.on).some(Boolean))return;W.fadeT=1;const t=ac.currentTime;W.out.gain.cancelScheduledValues(t);W.out.gain.setTargetAtTime(0,t,T/5);setTimeout(()=>{if(W.fadeT){hgWorldStop();W.fadeT=0;wMix(0)}},T*1000+300)}
+function hgWorldFade(T){if(!W.out||!Object.values(W.on).some(Boolean))return;W.fadeT=1;const t=ac.currentTime;W.out.gain.cancelScheduledValues(t);W.out.gain.setTargetAtTime(0,t,T/5);if(W.sb){W.sb.gain.cancelScheduledValues(t);W.sb.gain.setTargetAtTime(0,t,T/5)}setTimeout(()=>{if(W.fadeT){hgWorldStop();W.fadeT=0;wMix(0)}},T*1000+300)}
 /* ═ HEARTHGLOAM · DOOM CLOCK ═ 4, 6 or 8 segments drawn on the radar's rim. ADVANCE fills one: the music tightens (SUSPENSE toward 0.8 of the way
    up, DREAD half way, from where they stood when the clock started) and WORLD's intensity rises; the last segment strikes DOOM. RESET puts the
    macros back. Changing the size resets. */
@@ -2214,13 +2215,13 @@ function hgSceneUI(){const a=hgScenes(),nm=hgSceneNames();HGS.ch.forEach((b,i)=>
  if(HGS.st){HGS.st.classList.toggle("on",!!HGS.arm);HGS.st.textContent=HGS.arm?"PICK ONE":"STORE"}
  if(HGS.lc){HGS.lc.textContent=HGS.lair?"LAIR ON":"LAIR OFF";HGS.lc.classList.toggle("on",!!HGS.lair)}}
 function hgBeds(list){if(st!==2)return 0;HGS.q=1;try{BEDS.forEach(([,k])=>{const w=list.includes(k);if(!!W.on[k]!==w)wSet(k,w)});{const w=list.includes("score");if(!!W.on.score!==w)wSet("score",w)}}finally{HGS.q=0}return 1}
-function hgSceneStore(i){const a=hgScenes();a[i]={c:cur,p:snap(),w:HG_WK().filter(k=>W.on[k]),lv:W.lv,dist:W.dist,int:CK.int0!=null?CK.int0:W.int,ck:CK.n,pic:typeof HGW==="object"&&HGW?HGW.scn:""};
+function hgSceneStore(i){const a=hgScenes();a[i]={c:cur,p:snap(),w:HG_WK().filter(k=>W.on[k]),lv:W.lv,dist:W.dist,int:CK.int0!=null?CK.int0:W.int,sl:W.sl,sm:W.sm,sf:W.sf,sk:W.sk,ck:CK.n,pic:typeof HGW==="object"&&HGW?HGW.scn:""};
  HGS.arm=0;try{localStorage.setItem("hg_scenes",JSON.stringify(a))}catch(_){hgSceneUI();showErr("SAVE BLOCKED");return}hgSceneUI();
  toast("KEPT · SCENE "+(i+1)+" · "+hgMName(cur));try{hgEmit("log",{text:"SCENE "+(i+1)+" KEPT · "+hgSceneNames()[i]})}catch(_){}}
 function hgSceneGo(i){const s=hgScenes()[i];if(!s){toast("SCENE "+(i+1)+" IS EMPTY · TAP STORE, THEN THIS SCENE");return false}
  try{hgEncEnd(1)}catch(_){}if(typeof s.pic==="string")hgWsPick(s.pic,1);HGS.busy=1;try{const n=s.c|0;if(n>=1&&n<=25||n>100&&n<200&&KV[n]){const k=ord.indexOf(n);if(k>=0)bi=k;plate(n)}}finally{HGS.busy=0}
  ckReset(1);if(s.p)hgCarryDo(()=>setP(s.p),"SCENE "+(i+1)+" · "+hgSceneNames()[i]);
- ["lv","dist"].forEach(k=>{if(isFinite(+s[k]))W[k]=cl(+s[k])});wMix();if(isFinite(+s.int))wInt(+s.int);
+ ["lv","dist","sl","sm"].forEach(k=>{if(isFinite(+s[k]))W[k]=cl(+s[k])});if(s.sf===0||s.sf===1)W.sf=s.sf;if(Number.isInteger(s.sk)&&s.sk>=-1&&s.sk<12)W.sk=s.sk;hgScoreUI();wMix();if(isFinite(+s.int))wInt(+s.int);
  CK.n=[0,4,6,8].includes(s.ck)?s.ck:0;CK.k=0;ckUI();refresh();wSave();
  const w=Array.isArray(s.w)?s.w.filter(k=>HG_WK().includes(k)):[],ok=hgBeds(w),nm=hgSceneNames()[i];
  toast("SCENE "+(i+1)+" · "+nm+(ok||!w.length?"":" · POWER ON FOR THE WORLD"));
@@ -3091,13 +3092,18 @@ function hgScoreIr(S,want){if(S.irw===want||S.irBusy||!HG_IRU[want])return;S.irB
  if(S.irc[want])use(S.irc[want]);else{const t0=performance.now();hgIrGen(P,HG_IRS[want]*(LITE?.7:1),b=>{S.irMs=Math.max(S.irMs||0,performance.now()-t0);use(b)})}}
 function hgMf(n){return 440*Math.pow(2,(n-69)/12)}
 function hgScoreBd(T){return 60/(60+34*T)}
-function hgScoreKey(){const f=typeof HG_NAT==="object"&&HG_NAT[cur];return f in HG_SKEY?HG_SKEY[f]:2}
+function hgScoreUI(){const a=W.chip&&W.chip.sk,b=W.chip&&W.chip.sf;if(a){a.textContent="KEY: "+(W.sk<0?"AUTO":HG_KN[W.sk]);a.classList.toggle("on",W.sk>=0)}if(b){b.textContent=W.sf?"MOOD: FOLLOWS AIR":"MOOD: OWN";b.classList.toggle("on",!W.sf)}}
+function hgScoreKeyAuto(){const f=typeof HG_NAT==="object"&&HG_NAT[cur];return f in HG_SKEY?HG_SKEY[f]:2}
+function hgScoreKey(){return W.sk>=0&&W.sk<12?W.sk:hgScoreKeyAuto()}
+/* F50: the score's tension: INTENSITY (FOLLOWS AIR), or its own MOOD, which the DOOM CLOCK raises as it raises INTENSITY */
+function hgScoreT(){if(W.sf)return cl(W.int);const f=CK.n?CK.k/CK.n:0;return cl(W.sm+(1-W.sm)*.6*f)}
+const HG_KN=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
 function hgScoreBuild(B,g,add,t){const L=LITE,ow=(ty,f)=>{const o=ac.createOscillator();o.type=ty;o.frequency.value=f;o.start(t);add(o);return o},out=G_(0);
  const S={B,out,next:t+.4,beat:0,bar:0,bl:3,ch:"i",up:[60,64,67],key:hgScoreKey(),pend:null,root:null,sus:null,dor:0,started:0,late:0,ev:0,m:{on:0,n:0,len:0,last:74,rest:1,res:-1,until:0,peak:4}};
  out.connect(g);out.gain.setValueAtTime(0,t);out.gain.setTargetAtTime(1,t,.8);S.snd=G_(.3);S.wet=G_(1);out.connect(S.snd);S.wet.connect(g);S.irc={};S.cv=null;
  /* upper strings: three voices, one bow filter, one body resonance; vibrato, tremolo and the doom wobble are shared */
  const bow=BQ("lowpass",1400,.6),body=BQ("peaking",290,1.1),pad=G_(.5);body.gain.value=5;bow.connect(body);body.connect(pad);pad.connect(out);
- const vib=ow("sine",5.1),va=G_(9),trm=ow("sine",8.7),ta=G_(0),wob=ow("sine",.13),wa=G_(0);vib.connect(va);trm.connect(ta);ta.connect(pad.gain);wob.connect(wa);wa.connect(bow.frequency);
+ const vib=ow("sine",5.1),va=G_(9),trm=ow("sine",6.3),ta=G_(0),wob=ow("sine",.13),wa=G_(0);vib.connect(va);trm.connect(ta);ta.connect(pad.gain);wob.connect(wa);wa.connect(bow.frequency);
  S.v=[0,1,2].map(()=>{const vg=G_(0),a=ow("sawtooth",261),b=L?null:ow("sawtooth",261);a.detune.value=-5;va.connect(a.detune);a.connect(vg);if(b){b.detune.value=5;va.connect(b.detune);b.connect(vg)}vg.connect(bow);return{vg,a,b}});
  /* low strings: drone when calm, ostinato as it tightens */
  const blp=BQ("lowpass",700,.7),bg=G_(0),b1=ow("sawtooth",65),b2=L?null:ow("sawtooth",65);b1.connect(blp);if(b2){b2.detune.value=8;b2.connect(blp)}blp.connect(bg);bg.connect(out);S.bs={g:bg,a:b1,b:b2,lp:blp};
@@ -3107,7 +3113,7 @@ function hgScoreBuild(B,g,add,t){const L=LITE,ow=(ty,f)=>{const o=ac.createOscil
  /* high glass: only as the doom clock fills */
  const gg=G_(0),g1=ow("sine",880),g2=ow("sine",1320);g1.connect(gg);g2.connect(gg);gg.connect(out);S.gl={g:gg,a:g1,b:g2};
  S.fx={bow,ta,wa};B.set=()=>{};B.sc=S;S.iv=setInterval(()=>hgScoreTick(S),100)}
-function hgScoreTick(S){if(!ac||W.bed.score!==S.B){clearInterval(S.iv);return}const now=ac.currentTime,LA=document.hidden?1.6:.45,T=cl(W.int),f=CK.n?CK.k/CK.n:0,brk=typeof HGK==="object"&&HGK.ph&&HGK.ph!=="w";
+function hgScoreTick(S){if(!ac||W.bed.score!==S.B){clearInterval(S.iv);return}const now=ac.currentTime,LA=document.hidden?1.6:.45,T=hgScoreT(),f=CK.n?CK.k/CK.n:0,brk=typeof HGK==="object"&&HGK.ph&&HGK.ph!=="w";
  S.out.gain.setTargetAtTime(brk?0:1,now,1.2);if(S.next<now){S.late=Math.max(S.late,now-S.next);S.next=now+.05}
  while(S.next<now+LA){hgScoreBeat(S,S.next,T,f);S.next+=hgScoreBd(T)}}
 function hgScoreBeat(S,t,T,f){const bd=hgScoreBd(T);S.ev++;
@@ -3121,7 +3127,7 @@ function hgScoreBeat(S,t,T,f){const bd=hgScoreBd(T);S.ev++;
   S.bl=Math.random()<.1?(T>.7?2:4):3;
   const m=S.m;if(!m.on){if(m.rest>0)m.rest--;else if(Math.random()<.3+.45*T){m.on=1;m.n=0;m.len=T>.6?8:6;m.peak=3+Math.floor(Math.random()*4);m.until=0;m.res=-1;if(Math.random()<.4*(1-T))S.dor=1}}
   const C=HG_SCH[S.ch],gi=f>=.5?(HG_IRP[HG_IRU.doom].iv||[0,3,6]):[0,C[1][1],C[1][2]];S.gl.a.frequency.setTargetAtTime(hgMf(72+(S.key+C[0]+gi[1])%12),t,.5);S.gl.b.frequency.setTargetAtTime(hgMf(79+(S.key+C[0]+gi[2])%12),t,.5);hgScoreIr(S,f>=.5?"doom":T>.6?"bloom":"hall");S.gl.g.gain.setTargetAtTime(.035*f,t,2);
-  S.fx.bow.frequency.setTargetAtTime(900+2600*T,t,1);S.fx.ta.gain.setTargetAtTime(T>.5?.44*(T-.5):0,t,1);S.fx.wa.gain.setTargetAtTime(f?120+700*f:0,t,1);
+  S.fx.bow.frequency.setTargetAtTime(900+2600*T,t,1);S.fx.ta.gain.setTargetAtTime(T>.5?.22*(T-.5):0,t,1);S.fx.wa.gain.setTargetAtTime(f?120+700*f:0,t,1);
   S.v.forEach(v=>{v.a.detune.setTargetAtTime(-5-28*f,t,2);if(v.b)v.b.detune.setTargetAtTime(5+28*f,t,2)})}
  if(S.beat===1&&S.sus){const[i,n]=S.sus;S.sus=null;hgScoreVf(S.v[i],hgMf(n),t,.03);S.up[i]=n}
  hgScoreBass(S,t,T,bd);hgScoreMel(S,t,T,bd);S.beat=(S.beat+1)%S.bl}
@@ -3132,7 +3138,7 @@ function hgScoreChord(S,t,T){const C=HG_SCH[S.ch],root=S.key+C[0],pcs=C[1].map(x
  nu.forEach((n,i)=>{const v=S.v[i];if(n!==S.up[i]||!S.started){v.vg.gain.setTargetAtTime(.1,t,.03);v.vg.gain.setTargetAtTime(.17,t+.08,.25)}hgScoreVf(v,hgMf(n),t,S.started?.04:.001)});
  S.up=nu;S.started=1;S.root=root}
 function hgScoreBass(S,t,T,bd){const b=S.bs,r=S.root==null?S.key:S.root,n0=36+(r%12+12)%12-((r%12+12)%12>9?12:0),
-  hit=(n,tt,d,a)=>{const q=hgMf(n);b.a.frequency.setValueAtTime(q,tt);if(b.b)b.b.frequency.setValueAtTime(q,tt);b.g.gain.setValueAtTime(.0001,tt);b.g.gain.linearRampToValueAtTime(a,tt+.012);b.g.gain.setTargetAtTime(0,tt+.02,d/3)};
+  hit=(n,tt,d,a)=>{const q=hgMf(n);b.g.gain.setTargetAtTime(0,Math.max(ac.currentTime,tt-.008),.0022);b.a.frequency.setValueAtTime(q,tt);if(b.b)b.b.frequency.setValueAtTime(q,tt);b.g.gain.setValueAtTime(.0001,tt);b.g.gain.linearRampToValueAtTime(a,tt+.012);b.g.gain.setTargetAtTime(0,tt+.02,d/3)};
  b.lp.frequency.setTargetAtTime(380+900*T,t,.5);
  if(T<.3){if(S.beat===0){const q=hgMf(n0);b.a.frequency.setTargetAtTime(q,t,.05);if(b.b)b.b.frequency.setTargetAtTime(q,t,.05);b.g.gain.setTargetAtTime(.32,t,.5)}return}
  if(T<.62){hit(S.beat===2?n0+7:n0,t,bd*.8,S.beat===0?.5:.34);return}
@@ -3892,11 +3898,17 @@ function hgL2Init(){if(HGX){hgL2StageBoot();return}const w=PW.LINK&&PW.LINK[0],g
  const p=chip(g,"SEND PARTY",0,()=>hgL2SendParty(0));p.setAttribute("aria-label","SHOW THE PARTY'S SHARED SHEETS AS AN ANIMATED CODE FOR EVERY PHONE TO READ. HOLD: WITH PORTRAITS");hgHold(p,()=>hgL2SendParty(1))}
 setTimeout(hgL2Init,0);
 /* ═ THE WORLD TAB ═ left: the beds; right: the air (LEVEL, DISTANCE, INTENSITY), the clock, and the table (TALK depth) */
-{const[wl,wr]=cols.WORLD;let g=pn($("#dd"),"WEATHER");PW.WEATHER[0].hidden=true;PW.WEATHER[0].classList.add("wx");BEDS.forEach(([lab,k])=>{W.chip[k]=chip(g,lab,0,()=>wSet(k,!W.on[k]))});W.chip.score=chip(g,"SCORE",0,()=>wSet("score",!W.on.score));W.chip.score.style.flex="1 1 100%";W.chip.score.setAttribute("aria-label","SCORE: STRINGS THAT COMPOSE AS YOU PLAY. INTENSITY AND THE DOOM CLOCK DRIVE THEM");
+{const[wl,wr]=cols.WORLD;let g=pn($("#dd"),"WEATHER");PW.WEATHER[0].hidden=true;PW.WEATHER[0].classList.add("wx");BEDS.forEach(([lab,k])=>{W.chip[k]=chip(g,lab,0,()=>wSet(k,!W.on[k]))});W.chip.score=chip(g,"SCORE",0,()=>wSet("score",!W.on.score));W.chip.score.style.flex="1 1 100%";W.chip.score.setAttribute("aria-label","SCORE: STRINGS THAT COMPOSE AS YOU PLAY. ITS OWN LEVEL, KEY AND MOOD ARE UNDER THE WEATHER KNOBS");
  g=pn(wl,"SCENES");g.classList.add("g2","hgsc");HGS.lc=chip(g,"LAIR OFF",0,()=>hgLairSet(!HGS.lair));HGS.lc.setAttribute("aria-label","LAIR: EACH MONSTER BRINGS ITS OWN WORLD");HGS.st=chip(g,"STORE",0,()=>{HGS.arm=!HGS.arm;hgSceneUI();if(HGS.arm)toast("PICK A SCENE TO KEEP THIS TABLE IN")});HGS.st.setAttribute("aria-label","STORE THE WHOLE TABLE IN A SCENE");for(let i=0;i<6;i++)HGS.ch.push(chip(g,"SCENE "+(i+1),0,()=>HGS.arm?hgSceneStore(i):hgSceneGo(i)));hgSceneUI();
  g=pn(wl,"PARTY");HGP.chip.e=chip(g,"PARTY: 0",0,hgPartyEdit);HGP.chip.e.setAttribute("aria-label","THE PARTY: ADD, RENAME, ORDER OR REMOVE THE PLAYERS' CHARACTER PICTURES");HGP.chip.s=chip(g,"SHOWN IN VIEW",0,()=>{HGP.show=HGP.show?0:1;hgPartySave();hgPartyDraw();toast(HGP.show?"THE PARTY SHOWS IN VIEW (THE EYE)":"THE PARTY IS HIDDEN")});HGP.chip.s.setAttribute("aria-label","SHOW THE PARTY IN VIEW · HOLD: FACE-OFF OR LINEUP");hgPartyUI();hgHold(HGP.chip.e,hgEncounter);HGP.chip.e.setAttribute("aria-label","THE PARTY: ADD, RENAME, ORDER OR REMOVE THE PLAYERS' CHARACTER PICTURES · HOLD: ENCOUNTER, A RANDOM MONSTER IN THIS SCENE");hgHold(HGP.chip.s,()=>{if(HGE.sc){hgEncEnd(1);HGE.lay="row"}else HGE.lay=HGE.lay==="face"?"row":"face";hgPartySave();hgPartyDraw();toast(HGE.lay==="face"?"FACE-OFF · THE PARTY FACES THE MONSTER IN VIEW":"LINEUP · THE PARTY STANDS ALONG THE BOTTOM IN VIEW")});try{new MutationObserver(hgFoSync).observe(document.getElementById("app"),{attributes:true,attributeFilter:["class"]})}catch(_){}
  g=pn(wl,"MAP");HGM.chip={};chip(g,"MAP: LOAD",0,()=>hgMapIn.click()).setAttribute("aria-label","LOAD A MAP PICTURE");HGM.chip.n=chip(g,"NO MAP",0,hgMapNext);HGM.chip.n.setAttribute("aria-label","WHICH MAP · TAP FOR THE NEXT");chip(g,"FOG",0,hgMapEdit).setAttribute("aria-label","REVEAL OR HIDE PARTS OF THE MAP");HGM.chip.o=chip(g,"OFF SCREEN",0,()=>hgMapOn(!HGM.on));HGM.chip.o.setAttribute("aria-label","SHOW THE MAP IN VIEW, IN PLACE OF THE MONSTER");hgMapUI();
  g=PW.WEATHER[0].querySelector(".kg");[["LEVEL","lv"],["DISTANCE","dist"],["INTENSITY","int"]].forEach(([l,k])=>knob(g,l,()=>W[k],v=>{if(k==="int")wInt(v);else{W[k]=cl(v);wMix();wSave()}},1));
+ {const sh=document.createElement("div");sh.className="scd";sh.textContent="SCORE";g.appendChild(sh);
+  knob(g,"SCORE LEVEL",()=>W.sl,v=>{W.sl=cl(v);wMix();wSave()},1);
+  knob(g,"SCORE MOOD",()=>W.sf?hgScoreT():W.sm,v=>{if(W.sf){W.sf=0;hgScoreUI()}W.sm=cl(v);wSave()},1);
+  W.chip.sk=chip(g,"KEY",0,()=>{W.sk=W.sk>=11?-1:W.sk+1;hgScoreUI();wSave();toast("SCORE KEY · "+(W.sk<0?"AUTO, FROM THE MONSTER · "+HG_KN[hgScoreKeyAuto()]:HG_KN[W.sk]))});
+  W.chip.sf=chip(g,"MOOD",0,()=>{W.sf=W.sf?0:1;if(!W.sf)W.sm=cl(W.int);hgScoreUI();refresh();wSave();toast(W.sf?"SCORE MOOD FOLLOWS INTENSITY":"SCORE MOOD IS ITS OWN · SCORE MOOD KNOB")});
+  W.chip.sk.setAttribute("aria-label","SCORE KEY: AUTO FOLLOWS THE MONSTER; TAP FOR THE NEXT KEY");W.chip.sf.setAttribute("aria-label","SCORE MOOD: FOLLOWS INTENSITY, OR ITS OWN (THE SCORE MOOD KNOB)");hgScoreUI()}
  g=pn(wr,"CLOCK");CK.chip=chip(g,"CLOCK OFF",0,ckSize);chip(g,"ADVANCE",0,ckAdvance);chip(g,"RESET",0,()=>ckReset());
  g=pn(wr,"TABLE");const tb=chip(g,"TALK "+(-TALK_DB)+" DB",0,b=>{const L=[-6,-12,-18];TALK_DB=L[(L.indexOf(TALK_DB)+1)%3];b.textContent="TALK "+(-TALK_DB)+" DB";wSave();toast("TALK DIPS THE MUSIC "+(-TALK_DB)+" DB")});tb.setAttribute("aria-label","HOW FAR TALK DIPS THE MUSIC");
  hgPol.chip=chip(g,"POLISH OFF",0,()=>hgPolSet((hgPol.mode+1)%POLM.length));hgPol.chip.setAttribute("aria-label","POLISH: OSSUARY SMOOTHING ON THE WHOLE TABLE");hgPolUI();const acp=chip(g,"ART: PORTRAIT",0,()=>{artSlot="p";artIn.click()});acp.setAttribute("aria-label","UPLOAD YOUR OWN PORTRAIT FOR THIS MONSTER \u00b7 KEPT ON THIS DEVICE ONLY \u00b7 NEVER SENT ANYWHERE");const acl=chip(g,"ART: LANDSCAPE",0,()=>{artSlot="l";artIn.click()});acl.setAttribute("aria-label","UPLOAD YOUR OWN WIDE BACKDROP FOR THIS MONSTER \u00b7 KEPT ON THIS DEVICE ONLY \u00b7 NEVER SENT ANYWHERE");const acr=chip(g,"ART: RESET",0,()=>artReset(cur));hgHold(acp,()=>hgFxRun(cur,{reroll:!!HGF.fx[cur]}));acp.setAttribute("aria-label","UPLOAD YOUR OWN PORTRAIT FOR THIS MONSTER; ITS COLOURS CHOOSE THE SOUND. HOLD: ANOTHER SOUND FOR THIS PICTURE · KEPT ON THIS DEVICE ONLY");acr.setAttribute("aria-label","REMOVE YOUR CUSTOM ART FOR THIS MONSTER AND GO BACK TO THE BUNDLED PICTURE");
