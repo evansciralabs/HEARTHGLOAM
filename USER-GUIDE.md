@@ -16,9 +16,9 @@ Scene pictures: the compass, SCENE, ADD SCENES. Pick several at once; they are k
 
 Monsters: the compass, MONSTER. Tap a monster to put it on the stage (the music and weather stay as they are; flick in PLAY to bring its own sound). Hold one to mark it: BOSS or OUT. RANDOM, and ENCOUNTER (hold PARTY), only draw from the rest, so bosses and special monsters come only when you call them.
 
-Fights: the compass, FIGHT. Your party is a slim row of small chips along the bottom of the stage (portrait icon with the hit-point bar beside it, a red number for conditions), and heroes with stance art also stand in the scene as small figures at the monster's feet (the numbers come from their sheets, so they always agree). START FIGHT, pick an AMOUNT (1 to 20, or roll a die), then HIT the monster or HURT a hero; HEAL goes the other way. NEXT ROUND counts the rounds. Tap a hero's name to set their conditions. ROAR plays the monster's cry. The monster's own hit points are set with MAX (they refill when you call another monster). With the power off it is silent. It is all by hand; nothing plays on its own.
+Fights: the compass, FIGHT. Your party is a slim row of small chips along the bottom of the stage (portrait icon with the hit-point bar beside it, a red number for conditions), and heroes with stance art also stand in the scene as small figures, each centred above its own chip (the numbers come from their sheets, so they always agree). START FIGHT, pick an AMOUNT (1 to 20, or roll a die), then HIT the monster or HURT a hero; HEAL goes the other way. NEXT ROUND counts the rounds. Tap a hero's name to set their conditions. ROAR plays the monster's cry. The monster's own hit points are set with MAX (they refill when you call another monster). With the power off it is silent. It is all by hand; nothing is decided or played for you.
 
-Art for the fight: PARTY holds each hero's portrait. In FIGHT, tap a hero's name, then ADD STANCES: up to 6 battle-stance pictures per hero (a transparent PNG looks best). On the stage, a hero with stances stands at the monster's feet as a small figure using one of them picked at random; every hero also has a small chip with their portrait (or a coloured initial) and an HP bar beside it, so no art is needed for the fight to work. The monster stands in the middle about half the time and a little to either side otherwise, and the heroes' order changes, every time you call a monster or start a fight. NEW POSES shuffles by hand; LAYOUT: STEADY keeps the monster centred and the party in order.
+Art for the fight: PARTY holds each hero's portrait. In FIGHT, tap a hero's name, then ADD STANCES: up to 6 battle-stance pictures per hero (a transparent PNG looks best). On the stage, a hero with stances stands as a small figure centred above their own chip, using one of them picked at random (with a big party in two rows, two figures share a spot over each column); every hero also has a small chip with their portrait (or a coloured initial) and an HP bar beside it, so no art is needed for the fight to work. The monster stands in the middle about half the time and a little to either side otherwise, and each hero's stance is picked again, every time you call a monster or start a fight. NEW POSES re-picks by hand; MOTION: ON makes the stage react to your taps (a figure leaps and strikes on HIT, recoils on HURT, hops on HEAL; it is off when the system asks for reduced motion); LAYOUT: STEADY keeps the monster centred and the party in order.
 
 Speakers and PA systems: the output never goes above -1 dBFS, there is no sound below about 20 Hz, and a safety cut stops anything that runs away. The level of the room is still yours: on a speaker or PA system start its volume low, play a pad or two, then bring it up. PANIC (Space) silences everything and stays silent until the sound has died away or you play again.
 
@@ -79,6 +79,8 @@ Maps: the compass, PARTY, MAP: LOAD a map picture (up to 8). Everything starts h
 
 All pictures stay on this device and are never changed.
 
+Very large pictures (over 120 megapixels, 60 on small devices) are refused with a message, because opening one can crash a phone's browser: save a smaller copy. Phone photos are well under the limit.
+
 Your pictures, your sounds: the compass, MONSTER, ART: PORTRAIT. Pick one picture, or several at once: they go on this monster and the next ones in order, and each picture chooses its own sound from its colours (fire reds, sea blues, frost whites, forest greens, violets, ashes and shadows pick a kind of creature; from that come its voice, its preset and its weather). Flick through them to hear each one. Change whatever you like (dials, chords, PREV and NEXT presets); it is kept with that picture when you flick on. Hold ART: PORTRAIT for a fresh draw for the same picture. ART: RESET goes back to the monster's card and its stock sound. The stock presets are always there as a backup: PREV and NEXT (OUT, MONSTER).
 
 ### 3. YOUR SCENES
@@ -128,6 +130,8 @@ Mood: PLAY, MACROS (DREAD, RAGE, GHOST, SWELL, SUSPENSE, SING).
 Chords: PLAY, VOICING. A chip with a small corner mark has a second chord: hold it (or shift-click) to switch. SOLO; DRONE or OPEN; MINOR or MODAL; DIM7 or CLUSTER; MAJOR or SUS.
 
 Top row: HOLD keeps notes ringing after you let go; FREEZE catches the sound and keeps it ringing; PULSE turns held chords into a rhythm; PANIC stops everything at once (Escape on a keyboard). Hold FREEZE or PULSE for their settings.
+
+The keys: slide a finger along the on-screen keys and the note glides to the next key. OUT, MONSTER, SLIDE switches GLIDE (the default), RIBBON (the pitch follows your finger and settles on each note) and OFF (a key plays only where you touch it). A MIDI keyboard's pitch wheel bends the notes up to two semitones.
 
 DOOM CLOCK (the compass, AIR): 4, 6 or 8 segments. Each ADVANCE tightens the music and the weather and lights a segment around the radar. The last one strikes DOOM. RESET puts the mood back.
 
@@ -189,5 +193,7 @@ LINK says CAMERA BLOCKED: allow the camera for this page in the browser's settin
 LINK doesn't read: brighter screen, hold it closer and steadier, keep glare off it; QUICK CODES and the break clock read from further away.
 
 A map says it's not on this device: load the same picture on the projector device under MAP.
+
+A bar says THE TABLE CHANGED IN ANOTHER TAB: Hearthgloam is open twice on this device and the other tab saved last. This tab stops saving the table so it cannot undo that work; tap RELOAD to carry on here with the latest table. The book does the same with its own bar. The stage window never saves, so it never causes this.
 
 The break came at a bad moment: SYSTEM, PAUSE; or END BREAK, which starts the next round.
