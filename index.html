@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <link rel="privacy-policy" href="privacy.html">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-b9PTq1WK5PDvjaQy3X0dtoKRwvohaKW5KoHifQ6bmPQ=' 'sha256-WZIzoAAmhtmuewqaKYgLQzPaFxBHff7QiXhxnuzR9Oc=' 'sha256-IpuH3ZNZtS1zpa4y0KueF5NzTjCfvGBVGfwB/1fUjMI=' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; media-src 'self' blob: data:; worker-src blob:; frame-src 'self'; child-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-b9PTq1WK5PDvjaQy3X0dtoKRwvohaKW5KoHifQ6bmPQ=' 'sha256-vp3hu3zDLdljRo99Os5guYgSnLvxM1RXUUkTxmvGBcA=' 'sha256-IpuH3ZNZtS1zpa4y0KueF5NzTjCfvGBVGfwB/1fUjMI=' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; media-src 'self' blob: data:; worker-src blob:; frame-src 'self'; child-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>HEARTHGLOAM // TABLE</title>
 <meta name="description" content="A sound instrument for tabletop role-playing games, built on KAIJU-BLUE. Score the story live from a phone.">
 <meta property="og:title" content="HEARTHGLOAM // TABLE">
-<meta name="theme-color" content="#0d0806"><meta name="hg-build" content="F48 · fork of KAIJU-BLUE B17.1 + B17.5-B17.9 · DEC 4">
+<meta name="theme-color" content="#0d0806"><meta name="hg-build" content="F49 · fork of KAIJU-BLUE B17.1 + B17.5-B17.9 · DEC 4">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3c2 6 9 9 9 17a9 9 0 0 1-18 0c0-5 3-7 4-11 2 3 3 4 4 7 2-4 2-8 1-13z' fill='none' stroke='%23e8a33d' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='22' r='3' fill='%23e24834'/%3E%3C/svg%3E">
 <style>
@@ -1388,7 +1388,7 @@ let huB=null,spb=null;const hdrag=()=>document.documentElement.classList.toggle(
  Stereo stems feed their own side; front and rear together split 0.8 / 0.6 (the front tilt the book recommends for ambience). SPACE crosses sides in the rears so they stay decorrelated from the fronts; MUSIC and SFX rears run 12 ms late so precedence keeps the image in front. A centre added to the sides is a -6 dB "shouldered" mid feed. Mono stems spread with equal power, front-weighted. The beast pans pairwise between the two active speakers around its bearing, never more than two at once (the Lucasfilm rule).
  LFE: the stem sends are summed, low-passed at 120 Hz (6th order, -48 dB by 300 Hz: the book asks for a steep LFE band limit) and scaled by the SUB energizer, from off to +10 dB in band; the 5.1 file carries it 10 dB down, as the standard expects, and the stereo fold plays it back at full weight.
  What you hear: STEREO (FIXED or ROAM) is a power fold of each stem's routing, the rear part tinted by the front-to-rear timbre dip of Fig. 6-1; ROAM 3D renders the rears as virtual speakers (HRTF at +/-110 degrees) for headphones; OUT 5.1 (offered only on a 6-channel output) plays the bed itself. The 5.1 print records the bed through the same master compression as the stereo program, applied as one linked gain, so all six channels move together. */
-const KJ_BUILD="F48 · DEC 4 · fork of KAIJU-BLUE B17.1 + B17.5-B17.9";try{console.info("HEARTHGLOAM // TABLE · "+KJ_BUILD)}catch(_){}
+const KJ_BUILD="F49 · DEC 4 · fork of KAIJU-BLUE B17.1 + B17.5-B17.9";try{console.info("HEARTHGLOAM // TABLE · "+KJ_BUILD)}catch(_){}
 const AR_SP=["L","R","C","LFE","LS","RS"],AR_5=["L","R","C","LS","RS"],AR_A={L:-30,R:30,C:0,LS:-110,RS:110},AR_RE={LS:1,RS:1},AR_TAU=.012,AR_K=.35,AR_N2=1/Math.sqrt(1+.35*.35),arPairOn=B=>((B.L||0)+(B.R||0)+(B.C||0))>1e-4&&((B.LS||0)+(B.RS||0))>1e-4,AR_F={L:[1,0],R:[0,1],C:[.7071,.7071],LS:[1,0],RS:[0,1]},
  AR_S=["MUS","BST","SFX","SPC"],AR_N={MUS:"MUSIC",BST:"BEAST",SFX:"SFX",SPC:"SPACE"},AR_C={MUS:"58,216,255",BST:"226,72,52",SFX:"255,176,46",SPC:"165,139,255"},AR_LC="182,255,59",
  AR_PRE={STAGE:{MUS:"L R",BST:"L R C LS RS",SFX:"C",SPC:"L R LS RS",sub:"BST SFX"},WRAP:{MUS:"L R C LS RS",BST:"L R C LS RS",SFX:"L R C",SPC:"L R LS RS",sub:"MUS BST SFX"},FRONT:{MUS:"L R",BST:"L R C LS RS",SFX:"C",SPC:"L R",sub:"BST SFX"}},
@@ -2565,7 +2565,7 @@ function hgLinkGot(u){if(u&&u.length>19&&u[0]===0x48&&u[1]===0x47&&u[2]===9){hgS
 /* ═ HEARTHGLOAM · PARTY ═ players' character pictures, used as they are; a lineup in VIEW, the current turn lit (from the book's
    TURNS, by name). List and SHOWN kept per device (hg_party); pictures in IndexedDB beside the F13 art ("party:<id>"). */
 var HGP={list:[],show:1,url:{},turn:"",el:null,chip:{}};
-try{const v=JSON.parse(localStorage.getItem("hg_party")||"{}")||{};if(Array.isArray(v.list))HGP.list=v.list.filter(x=>x&&x.id&&/\w/.test(String(x.id))).slice(0,12).map(x=>({id:String(x.id).replace(/[^\w-]/g,"").slice(0,40),name:String(x.name||"HERO").slice(0,24),sh:hgShNorm(x.sh),sp:Array.isArray(x.sp)?x.sp.filter(q=>typeof q==="string").slice(0,6).map(q=>q.slice(0,30)):[],j:Array.isArray(x.j)?x.j.filter(e=>e&&e.n).slice(-40).map(e=>({k:e.k==="s"?"s":"m",n:String(e.n).slice(0,60),t:+e.t||0})):[]}));HGP.show=v.show===0?0:1;HGP.sys=v.sys==="free"?"free":"d20"}catch(_){}
+try{const v=JSON.parse(localStorage.getItem("hg_party")||"{}")||{};if(Array.isArray(v.list))HGP.list=v.list.filter(x=>x&&x.id&&/\w/.test(String(x.id))).slice(0,12).map(x=>({id:String(x.id).replace(/[^\w-]/g,"").slice(0,40),name:String(x.name||"HERO").slice(0,24),sh:hgShNorm(x.sh),sp:Array.isArray(x.sp)?x.sp.filter(q=>typeof q==="string").slice(0,6).map(q=>q.slice(0,30)):[],bl:x.bl===0?0:1,j:Array.isArray(x.j)?x.j.filter(e=>e&&e.n).slice(-40).map(e=>({k:e.k==="s"?"s":"m",n:String(e.n).slice(0,60),t:+e.t||0})):[]}));HGP.show=v.show===0?0:1;HGP.sys=v.sys==="free"?"free":"d20"}catch(_){}
 
 var HGE={lay:"row",sc:0};try{const v=JSON.parse(localStorage.getItem("hg_party")||"{}")||{};HGE.lay=v.lay==="face"?"face":"row"}catch(_){}
 function hgFoOn(){return HGE.lay==="face"||!!HGE.sc}
@@ -3214,7 +3214,7 @@ function hgCParse(txt){let j;try{j=JSON.parse(txt)}catch(_){return null}if(!j||t
   if(!d||d.type!=="hearthgloam-campaign"||!d.party||typeof d.party!=="object")continue;out.push({name:String(d.name||p.title||"CAMPAIGN").replace(/^HG · /,"").toUpperCase().slice(0,40),n:Array.isArray(d.party.list)?Math.min(12,d.party.list.length):0,d})}
  return out}
 async function hgCImport(e){const d=e.d,x0=hgCIx();let nm=e.name,k=2;while(x0.ids.some(q=>q.name===nm))nm=e.name.slice(0,34)+" ("+(k++)+")";const id=hgCNew(nm);if(!id)return false;const pics=d.pics&&typeof d.pics==="object"?d.pics:{},list=[];
- for(const c of(Array.isArray(d.party.list)?d.party.list:[]).slice(0,12)){if(!c||!c.id)continue;const nid=hgRid(),b=hgDu(pics[c.id]);if(b)await artPut("party:"+nid,{img:b});const sp=[];for(const u of((d.stn&&Array.isArray(d.stn[c.id])?d.stn[c.id]:[])).slice(0,6)){const sb=hgDu(u);if(!sb)continue;const sid=hgRid();if(await artPut("stance:"+sid,{img:sb}))sp.push(sid)}list.push({id:nid,name:(typeof c.name==="string"&&c.name||"HERO").slice(0,24),sh:c.sh,sp,j:c.j})}
+ for(const c of(Array.isArray(d.party.list)?d.party.list:[]).slice(0,12)){if(!c||!c.id)continue;const nid=hgRid(),b=hgDu(pics[c.id]);if(b)await artPut("party:"+nid,{img:b});const sp=[];for(const u of((d.stn&&Array.isArray(d.stn[c.id])?d.stn[c.id]:[])).slice(0,6)){const sb=hgDu(u);if(!sb)continue;const sid=hgRid();if(await artPut("stance:"+sid,{img:sb}))sp.push(sid)}list.push({id:nid,name:(typeof c.name==="string"&&c.name||"HERO").slice(0,24),sh:c.sh,sp,bl:c.bl===0?0:1,j:c.j})}
  const lm={};let li=0;for(const q of(Array.isArray(d.lib)?d.lib:[]).slice(0,120)){if(!q||typeof q.d!=="string")continue;const b=hgDu(q.d);if(!b)continue;let th=null;try{const bm=await hgImgLoad(b);if(bm){th=await hgImgOut(bm,240,.72);try{bm.close&&bm.close()}catch(_){}}}catch(_){}
   const nid="s"+hgRid();if(await hgLibPut(nid,{camp:id,name:hgPicName(q.name),img:b,th:th||b,w:0,h:0,t:Date.now()+li++}))lm[String(q.id)]=nid}
  const w0=d.party.w&&typeof d.party.w==="object"?d.party.w:{};
@@ -3519,13 +3519,67 @@ async function hgFtStAdd(c,fl){if(!c||!fl.length)return;c.sp=Array.isArray(c.sp)
  for(const f of fl){if(c.sp.length>=6){toast("6 STANCES AT MOST PER HERO");break}let bm=null;try{bm=await hgImgLoad(f)}catch(_){}if(!bm){bad++;continue}const b=await hgFtStOut(bm);try{bm.close&&bm.close()}catch(_){}
   const sid=hgRid();if(!b||!await artPut("stance:"+sid,{img:b})){bad++;continue}c.sp.push(sid);n++}
  delete HGFT.su[c.id];hgPartySave();hgFtPane();if(n)hgStChk();toast(n?c.name+" · "+n+" STANCE"+(n===1?"":"S")+" ADDED":"NO PICTURES ADDED"+(bad?" · "+bad+" NOT READ":""))}
-async function hgFtStClear(c){for(const sid of(c.sp||[]))await artDel("stance:"+sid);(HGFT.su[c.id]||[]).forEach(e=>{try{URL.revokeObjectURL(e.u)}catch(_){}});delete HGFT.su[c.id];c.sp=[];hgPartySave();hgFtPane()}
-async function hgFtStLoad(c){if(HGFT.sl[c.id])return;HGFT.sl[c.id]=1;const a=[];for(const sid of(c.sp||[])){const r=await artGet("stance:"+sid);if(r&&r.img)a.push({sid,u:URL.createObjectURL(r.img)})}HGFT.su[c.id]=a;HGFT.sl[c.id]=0;hgFtQ()}
+async function hgFtStClear(c){for(const sid of(c.sp||[]))await artDel("stance:"+sid);(HGFT.su[c.id]||[]).forEach(e=>{try{URL.revokeObjectURL(e.u);e.cu&&URL.revokeObjectURL(e.cu)}catch(_){}});delete HGFT.su[c.id];c.sp=[];hgPartySave();hgFtPane()}
+async function hgFtStLoad(c){if(HGFT.sl[c.id])return;HGFT.sl[c.id]=1;const a=[];for(const sid of(c.sp||[])){const r=await artGet("stance:"+sid);if(r&&r.img){const e={sid,u:URL.createObjectURL(r.img)};e.sb=r.img;try{const bm=await hgImgLoad(r.img);if(bm){const k=hgStCut(bm);try{bm.close&&bm.close()}catch(_){}e.how=k.how;if(k.how!=="kept"){const cb=await hgCvBlob(k.c);if(cb){e.sb=cb;e.cu=URL.createObjectURL(cb)}}k.c.width=k.c.height=0}}catch(_){}a.push(e)}}HGFT.su[c.id]=a;HGFT.sl[c.id]=0;hgFtQ()}
 /* the arrangement: where the monster stands (usually the middle), who stands where, which stance each hero takes. Rolled again for every monster called, every START and NEW POSES. */
 function hgFtRoll(q){const A=HGFT.arr={mx:0,ord:HGP.list.map(c=>c.id),pick:{},j:{}},r=Math.random();A.mx=HGFT.lay?0:(r<.5?0:r<.75?-.17:.17);
  if(!HGFT.lay)for(let i=A.ord.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[A.ord[i],A.ord[j]]=[A.ord[j],A.ord[i]]}
  A.ord.forEach(id=>{A.pick[id]=Math.floor(Math.random()*1000);A.j[id]=HGFT.lay?[0,0]:[Math.random()*2-1,Math.random()]});if(!q)hgFtQ()}
 function hgFtArr(){let A=HGFT.arr;if(!A)A=HGFT.arr=(hgFtRoll(1),HGFT.arr);const ids=HGP.list.map(c=>c.id);A.ord=A.ord.filter(i=>ids.includes(i));ids.forEach(i=>{if(!A.ord.includes(i)){A.ord.push(i);A.pick[i]=Math.floor(Math.random()*1000);A.j[i]=[Math.random()*2-1,Math.random()]}});return A}
+
+/* ═ F49 · BLEND: stances cut from a plain background and shaded to the scene behind them ═ */
+const HGBL={k:"",st:null,g:new Map(),busy:new Set()};
+function hgStTrim(c){const w=c.width,h=c.height;let d;try{d=c.getContext("2d").getImageData(0,0,w,h).data}catch(_){return c}
+ let x0=w,y0=h,x1=-1,y1=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>20){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+ if(x1<0)return c;x0=Math.max(0,x0-1);y0=Math.max(0,y0-1);x1=Math.min(w-1,x1+1);y1=Math.min(h-1,y1+1);if(x0===0&&y0===0&&x1===w-1&&y1===h-1)return c;
+ const o=document.createElement("canvas");o.width=x1-x0+1;o.height=y1-y0+1;o.getContext("2d").drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);return o}
+/* returns {c, how}: how = "cut" (background removed), "alpha" (had its own transparency, trimmed), "kept" (busy background) */
+function hgStCut(img){const w=img.width||img.naturalWidth,h=img.height||img.naturalHeight,c=document.createElement("canvas");c.width=w;c.height=h;
+ const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(img,0,0);if(w<8||h<8)return{c,how:"kept"};let D;try{D=x.getImageData(0,0,w,h)}catch(_){return{c,how:"kept"}}
+ const p=D.data,N=w*h,B=[];for(let i=0;i<w;i++)B.push(i,(h-1)*w+i);for(let j=1;j<h-1;j++)B.push(j*w,j*w+w-1);
+ let tr=0;for(const k of B)if(p[k*4+3]<200)tr++;if(tr>B.length*.3)return{c:hgStTrim(c),how:"alpha"};
+ const med=o=>{const a=B.map(k=>p[k*4+o]).sort((u,v)=>u-v);return a[a.length>>1]},br=med(0),bg=med(1),bb=med(2);
+ const dist=k=>{const i=k*4,r=p[i]-br,g=p[i+1]-bg,b=p[i+2]-bb;return Math.sqrt(r*r+g*g+b*b)};
+ const bd=B.map(dist).sort((u,v)=>u-v),near=bd.filter(v=>v<36);if(bd.filter(v=>v<24).length<B.length*.75||bd[bd.length>>1]>12)return{c,how:"kept"};
+ const T=Math.max(18,Math.min(60,near[Math.floor(near.length*.9)]*2+10)),Ts=T*2.4,S=Math.min(8,T*.35),m=new Uint8Array(N),dv=new Float32Array(N);for(let k=0;k<N;k++)dv[k]=dist(k);
+ const fill=(seeds,lim,mark)=>{const q=new Int32Array(N);let qh=0,qt=0;for(const k of seeds)if(!m[k]&&dv[k]<lim){m[k]=mark;q[qt++]=k}
+  while(qh<qt){const k=q[qh++],xx=k%w;const t=(n)=>{if(!m[n]&&dv[n]<lim){m[n]=mark;q[qt++]=n}};if(xx>0)t(k-1);if(xx<w-1)t(k+1);if(k>=w)t(k-w);if(k<N-w)t(k+w)}return qt};
+ fill(B,T,1);
+ /* enclosed pockets of the very same colour, big enough not to be a highlight */
+ const minA=Math.max(24,N*.002);for(let k=0;k<N;k++)if(!m[k]&&dv[k]<S){const n=fill([k],S,2);if(n<minA){/* too small: give it back */const q=[k];m[k]=3;while(q.length){const a=q.pop(),xx=a%w;for(const b of [xx>0?a-1:-1,xx<w-1?a+1:-1,a>=w?a-w:-1,a<N-w?a+w:-1])if(b>=0&&m[b]===2){m[b]=3;q.push(b)}}}}
+ let bgn=0;for(let k=0;k<N;k++){if(m[k]===3)m[k]=0;else if(m[k])bgn++}if(bgn<N*.03||bgn>N*.97)return{c,how:"kept"};
+ /* the rim: two pixels around the background, partly see-through by how far its colour is from the background's, background colour taken out */
+ const r1=new Uint8Array(N);for(let pass=0;pass<2;pass++){const src=pass?r1.slice():m;for(let k=0;k<N;k++)if(!m[k]&&!r1[k]){const xx=k%w;if((xx>0&&src[k-1])||(xx<w-1&&src[k+1])||(k>=w&&src[k-w])||(k<N-w&&src[k+w]))r1[k]=1}}
+ for(let k=0;k<N;k++){const i=k*4;if(m[k]){p[i+3]=0;continue}if(!r1[k])continue;const a=Math.max(0,Math.min(1,(dv[k]-T)/(Ts-T)));if(a>=1)continue;
+  if(a<=0.02){p[i+3]=0;continue}p[i]=Math.max(0,Math.min(255,(p[i]-(1-a)*br)/a));p[i+1]=Math.max(0,Math.min(255,(p[i+1]-(1-a)*bg)/a));p[i+2]=Math.max(0,Math.min(255,(p[i+2]-(1-a)*bb)/a));p[i+3]=Math.round(p[i+3]*a)}
+ x.putImageData(D,0,0);return{c:hgStTrim(c),how:"cut"}}
+/* the backdrop the figures stand on: the scene picture when one shows, else the monster's art */
+function hgBdImg(){const h=document.documentElement,s=document.getElementById("scene"),m=document.getElementById("hero");
+ if(h.classList.contains("sc")&&s&&s.complete&&s.naturalWidth)return s;return m&&m.complete&&m.naturalWidth?m:null}
+function hgBdStats(){const im=hgBdImg();if(!im)return null;const k=im.currentSrc||im.src||"";if(!k)return null;if(HGBL.k===k&&HGBL.st)return HGBL.st;
+ const c=document.createElement("canvas");c.width=48;c.height=48;let d;try{const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0,48,48);d=x.getImageData(0,20,48,28).data}catch(_){return null}
+ let r=0,g=0,b=0,n=0,sat=0;const L=[];for(let i=0;i<d.length;i+=4){const R=d[i]/255,G=d[i+1]/255,B2=d[i+2]/255,l=.2126*R+.7152*G+.0722*B2;r+=R;g+=G;b+=B2;n++;sat+=Math.max(R,G,B2)-Math.min(R,G,B2);L.push([l,R,G,B2])}
+ if(!n)return null;L.sort((u,v)=>u[0]-v[0]);const q=L.slice(0,Math.max(1,L.length>>2));let sr=0,sg=0,sb=0;q.forEach(e=>{sr+=e[1];sg+=e[2];sb+=e[3]});
+ HGBL.k=k;HGBL.st={k,r:r/n,g:g/n,b:b/n,l:.2126*r/n+.7152*g/n+.0722*b/n,sat:sat/n,sr:sr/q.length,sg:sg/q.length,sb:sb/q.length};return HGBL.st}
+function hgStGrade(src,st){const w=src.width||src.naturalWidth,h=src.height||src.naturalHeight,c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(src,0,0);
+ let D;try{D=x.getImageData(0,0,w,h)}catch(_){return src}const p=D.data;let lf=0,n=0,sf=0;
+ for(let i=0;i<p.length;i+=4)if(p[i+3]>128){const R=p[i]/255,G=p[i+1]/255,B2=p[i+2]/255;lf+=.2126*R+.7152*G+.0722*B2;sf+=Math.max(R,G,B2)-Math.min(R,G,B2);n++}
+ if(!n)return src;lf/=n;sf/=n;
+ const gain=Math.pow(Math.max(.5,Math.min(1.2,(st.l*1.35+.1)/Math.max(.04,lf))),.75),ml=Math.max(.02,st.l),
+  tc=[st.r/ml,st.g/ml,st.b/ml].map(v=>Math.max(.6,Math.min(1.5,v))),TM=.35,de=Math.max(.05,Math.min(.3,.3-(st.sat-sf*.5))),LI=.05,sh=[st.sr,st.sg,st.sb];
+ for(let y=0;y<h;y++){const foot=1-.14*Math.max(0,(y/h-.82)/.18);for(let xx=0;xx<w;xx++){const i=(y*w+xx)*4;if(!p[i+3])continue;
+  let R=p[i]/255,G=p[i+1]/255,B2=p[i+2]/255;if(gain>1){const e=1/gain;R=Math.pow(R,e);G=Math.pow(G,e);B2=Math.pow(B2,e)}else{R*=gain;G*=gain;B2*=gain}const l=.2126*R+.7152*G+.0722*B2;R+=(l-R)*de;G+=(l-G)*de;B2+=(l-B2)*de;
+  R*=1-TM+TM*tc[0];G*=1-TM+TM*tc[1];B2*=1-TM+TM*tc[2];R=R*(1-LI)+sh[0]*LI;G=G*(1-LI)+sh[1]*LI;B2=B2*(1-LI)+sh[2]*LI;
+  p[i]=Math.max(0,Math.min(255,Math.round(R*foot*255)));p[i+1]=Math.max(0,Math.min(255,Math.round(G*foot*255)));p[i+2]=Math.max(0,Math.min(255,Math.round(B2*foot*255)))}}
+ x.putImageData(D,0,0);return c}
+const hgCvBlob=c=>new Promise(r=>{try{c.toBlob(b=>r(b||null),"image/png")}catch(_){r(null)}}),hgCvUrl=async c=>{const b=await hgCvBlob(c);return b?URL.createObjectURL(b):""};
+/* the picture a figurine shows: BLEND OFF = as added; else the cut-out, shaded for the backdrop now on screen (made once per backdrop, then kept) */
+function hgStUrl(c,e){if(!e)return"";if(c&&c.bl===0)return e.u;if(!e.sb)return e.u;const st=hgBdStats();if(!st)return e.cu||e.u;const key=e.sid+"|"+st.k,got=HGBL.g.get(key);if(got)return got;
+ if(!HGBL.busy.has(key)){HGBL.busy.add(key);setTimeout(async()=>{let u="";try{const bm=await hgImgLoad(e.sb);if(bm){const g=hgStGrade(bm,st);u=await hgCvUrl(g);try{bm.close&&bm.close()}catch(_){}g.width=g.height=0}}catch(_){}HGBL.busy.delete(key);if(!u)return;HGBL.g.set(key,u);
+  if(HGBL.g.size>48){const k0=HGBL.g.keys().next().value,u0=HGBL.g.get(k0);HGBL.g.delete(k0);try{URL.revokeObjectURL(u0)}catch(_){}}hgFtQ()},0)}
+ return e.cu||e.u}
+/* when the backdrop changes, the figures are shaded again */
+["scene","hero"].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener("load",()=>{try{if(HGFT.pty&&HGP.list.some(c=>(c.sp||[]).length&&c.bl!==0))hgFtQ()}catch(_){}})});
 /* the stage: figurines along the monster's feet, a small roster under them, monster bar, round */
 const HGHC=["#e07a5f","#81b29a","#f2cc8f","#6c9bd2","#c58bd6","#e0b04a","#7fd1c7","#d9748f","#a3c45a","#e6955c","#8fa4e8","#d1b38a"];
 function hgFtPlace(F,pt,ro,slot){if(!F.length)return;const pr=pt.getBoundingClientRect(),rr=ro.getBoundingClientRect();if(!pr.width||!rr.width)return;
@@ -3549,7 +3603,7 @@ function hgFtStage(){const st=document.getElementById("hgst");if(!st||!HGFT.pn)r
   /* figurines: only heroes with a stance stand in the scene */
   const FGS=[];A.ord.forEach((id,k)=>{const c=HGP.list.find(q=>q.id===id);if(!c)return;if((c.sp||[]).length&&!HGFT.su[c.id])hgFtStLoad(c);const su=HGFT.su[c.id]||[];if(!su.length)return;
    const sh=hgFtSh(c),q=hgFtHp(sh),f=hgEl("div","pm"),e=su[A.pick[c.id]%su.length],i=hgEl("img","pi"),ph=Math.round(Math.min(FH*hf,slot*1.5,120));
-   i.alt="";i.src=e.u;i.style.height=ph+"px";i.style.width="auto";i.style.maxWidth=Math.round(slot*1.3)+"px";f.style.setProperty("--hc",HGHC[HGP.list.indexOf(c)%HGHC.length]);f.dataset.id=c.id;f.append(i,hgEl("span","bs"));
+   i.alt="";i.src=hgStUrl(c,e);i.style.height=ph+"px";i.style.width="auto";i.style.maxWidth=Math.round(slot*1.3)+"px";f.style.setProperty("--hc",HGHC[HGP.list.indexOf(c)%HGHC.length]);f.dataset.id=c.id;f.append(i,hgEl("span","bs"));
    if(q.a===0)f.classList.add("dwn");if(typeof hgTurnMatch==="function"&&hgTurnMatch(c.name,HGP.turn))f.classList.add("now");
    const j=A.j[c.id]||[0,0],x=FW*(.07+.86*(k+.5)/n)+j[0]*slot*.15,y=rh+4+j[1]*FH*.05;f.style.left=Math.round(x)+"px";f.style.bottom=Math.round(y)+"px";pt.appendChild(f);FGS.push({f,c})});hgFtPlace(FGS,pt,ro,slot)}
  const mh=st.querySelector(".mh"),pc=HGFT.mmax?Math.round(HGFT.mhp/HGFT.mmax*100):0;mh.querySelector("b").style.width=pc+"%";mh.querySelector("span").textContent=HGFT.mhp>0?"HP "+HGFT.mhp+" / "+HGFT.mmax:"DOWN";
@@ -3603,7 +3657,7 @@ function hgFtPane(){const p=HGFT.pn;if(!p||!HGFT.hw)return;
   nb.style.cssText="background:none;border:0;padding:0;font:inherit;color:var(--tx);font-weight:700;text-align:left;min-height:30px";nb.setAttribute("aria-expanded",String(HGFT.sel===i));
   hv.textContent=q.a==null?"HP —":"HP "+q.a+(q.m!=null?" / "+q.m:"")+(+sh.thp>0?" +"+sh.thp:"")+(sh.cond.length?" · "+sh.cond.map(k=>k.slice(0,3)).join(" "):"");ti.style.width=(pc==null?0:pc)+"%";tb.appendChild(ti);th.append(nb,hv);g.append(th,tb);
   const r=hgEl("div","cr");r.append(hgBtn("HURT −"+a,()=>{hgFtHero(c,-a)},"chip"),hgBtn("HEAL +"+a,()=>{hgFtHero(c,a)},"chip"),hgBtn("SHEET",()=>hgSheet(c),"chip"));g.appendChild(r);
-  if(HGFT.sel===i){const sr=hgEl("div","cr"),ns=(c.sp||[]).length;sr.append(hgBtn("ADD STANCES ("+ns+"/6)",()=>{HGFT.stT=c;hgStIn.click()},"chip"));if(ns)sr.appendChild(hgBtn("CLEAR STANCES",()=>hgFtStClear(c),"chip"));g.appendChild(sr);if(!ns){const em=hgEl("div","em");em.textContent="NO STANCE ART · "+(HGP.url[c.id]?"THE PORTRAIT":"AN INITIAL")+" AND HP SHOW IN THE ROSTER ROW. ADD UP TO 6 BATTLE-STANCE PICTURES (A TRANSPARENT PNG LOOKS BEST) AND A SMALL FIGURE STANDS AT THE MONSTER'S FEET, A RANDOM ONE EACH TIME.";g.appendChild(em)}const cx=hgEl("div","cx");hgCondList().forEach(k=>{const on=sh.cond.includes(k),b=hgBtn(k,()=>{const j=sh.cond.indexOf(k);j<0?sh.cond.push(k):sh.cond.splice(j,1);hgPartySave()},"chip");b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));cx.appendChild(b)});g.appendChild(cx)}
+  if(HGFT.sel===i){const sr=hgEl("div","cr"),ns=(c.sp||[]).length;sr.append(hgBtn("ADD STANCES ("+ns+"/6)",()=>{HGFT.stT=c;hgStIn.click()},"chip"));if(ns){const bl=hgBtn(c.bl===0?"BLEND OFF":"BLEND AUTO",()=>{c.bl=c.bl===0?1:0;hgPartySave();hgFtQ()},"chip");bl.classList.toggle("on",c.bl!==0);bl.setAttribute("aria-pressed",String(c.bl!==0));bl.title="AUTO: A PLAIN BACKGROUND IS CUT AWAY AND THE FIGURE IS SHADED TO THE SCENE · OFF: THE PICTURE EXACTLY AS ADDED";sr.appendChild(bl);sr.appendChild(hgBtn("CLEAR STANCES",()=>hgFtStClear(c),"chip"))}g.appendChild(sr);if(!ns){const em=hgEl("div","em");em.textContent="NO STANCE ART · "+(HGP.url[c.id]?"THE PORTRAIT":"AN INITIAL")+" AND HP SHOW IN THE ROSTER ROW. ADD UP TO 6 BATTLE-STANCE PICTURES AND A SMALL FIGURE STANDS AT THE MONSTER'S FEET, A RANDOM ONE EACH TIME. A PLAIN BACKGROUND (WHITE OR ONE COLOUR) IS CUT AWAY AND THE FIGURE IS SHADED TO THE SCENE (BLEND).";g.appendChild(em)}const cx=hgEl("div","cx");hgCondList().forEach(k=>{const on=sh.cond.includes(k),b=hgBtn(k,()=>{const j=sh.cond.indexOf(k);j<0?sh.cond.push(k):sh.cond.splice(j,1);hgPartySave()},"chip");b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));cx.appendChild(b)});g.appendChild(cx)}
   H.appendChild(g)})}
 
 /* ═ F33 · ART PACKS, ZIP FILES AND STORAGE ═ */
@@ -3778,7 +3832,7 @@ function hgL2Open(){if(HGX)return;if(HGL2.win&&!HGL2.win.closed){try{HGL2.win.fo
  toast("STAGE WINDOW · DRAG IT TO THE PROJECTOR SCREEN, THEN DOUBLE-CLICK IT FOR FULL SCREEN · IT FOLLOWS THE WORLD STAGE");try{hgEmit("log",{text:"STAGE WINDOW OPENED"})}catch(_){}}
 async function hgL2Apply(m){HGL2.heard=Date.now();
  for(const c of(Array.isArray(m.cm)?m.cm:[])){const id=HG_CID(c.n|0);if(!(c.n>=1&&c.n<=99))continue;let q=HGC.list.find(x=>x.n===c.n);if(!q){q={n:c.n|0,name:String(c.name||"MONSTER").slice(0,32)};HGC.list.push(q)}else q.name=String(c.name||q.name).slice(0,32);if(c.fx&&typeof c.fx==="object")HGF.fx[id]=c.fx;hgCReg(q)}
- HGP.list=(Array.isArray(m.party)?m.party:[]).slice(0,12).map(c=>({id:String(c.id).replace(/[^\w-]/g,"").slice(0,40),name:String(c.name||"HERO").slice(0,24),sh:hgShNorm(c.sh),sp:Array.isArray(c.sp)?c.sp.slice(0,6):[],j:[]}));HGP.turn=String(m.turn||"");
+ HGP.list=(Array.isArray(m.party)?m.party:[]).slice(0,12).map(c=>({id:String(c.id).replace(/[^\w-]/g,"").slice(0,40),name:String(c.name||"HERO").slice(0,24),sh:hgShNorm(c.sh),sp:Array.isArray(c.sp)?c.sp.slice(0,6):[],bl:c.bl===0?0:1,j:[]}));HGP.turn=String(m.turn||"");
  for(const c of HGP.list)if(!HGP.url[c.id]){const r=await artGet("party:"+c.id);if(r&&r.img)HGP.url[c.id]=URL.createObjectURL(r.img)}
  const f=m.ft||{};HGFT.on=f.on?1:0;HGFT.round=f.round|0||1;HGFT.mmax=f.mmax|0||50;HGFT.mhp=Math.max(0,f.mhp|0);HGFT.pty=f.pty===0?0:1;HGFT.lay=f.lay?1:0;HGFT.mo=f.mo===0?0:1;HGFT.mon=m.cur;
  if(typeof HGE==="object"&&HGE)HGE.sc=m.sc|0;if(m.cur&&KV[m.cur]&&m.cur!==cur){const k=ord.indexOf(m.cur);if(k>=0)bi=k;plate(m.cur)}else setScene(cur);
