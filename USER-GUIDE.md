@@ -184,7 +184,7 @@ MIDI (OUT, MIDI): Hearthgloam learns controls from a MIDI controller. Any chip c
 
 No sound: tap power; check the device is not muted; on iPhone, the ring/silent switch can mute web audio.
 
-Crackles: turn POLISH off and use fewer weather beds; close other apps; turn BATTERY SAVER on.
+Crackles: a crackle that comes and goes as you add sound is the device running out of time. HEARTHGLOAM counts those: SETUP > ENGINE shows DROPS and a message says AUDIO DROPPED OUT. Then turn POLISH off and use fewer weather beds; close other apps; turn BATTERY SAVER on.
 
 The book doesn't open: reload the page (it is built into hearthgloam.html).
 
